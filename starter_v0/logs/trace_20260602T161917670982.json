@@ -1,0 +1,148 @@
+{
+  "timestamp": "2026-06-02T16:19:17",
+  "user_query": "Mọi người nói gì về GPT-5 trên Twitter?",
+  "model_response": "Dựa trên kết quả tìm kiếm Twitter với từ khóa \"GPT-5\", hiện tại có một số thảo luận:\n\n## Tổng quan các tweet gần đây về GPT-5:\n\n**1. Quảng cáo chia sẻ tài khoản ChatGPT Plus**\n- Nhiều tài khoản (chủ yếu từ Thái Lan, Indonesia) quảng cáo dịch vụ chia sẻ tài khoản ChatGPT Plus với giá rẻ, sử dụng model GPT-5 và GPT-4o.\n- Ví dụ: Gói 30 ngày với GPT-5, GPT-4o giá khoảng 100-179 Baht.\n\n**2. So sánh model AI**\n- Một tweet tiếng Nhật so sánh: \"Opus4.8 đã trở nên nặng hơn (về mặt rối loạn dạng tự kỷ) so với dòng GPT-5.\" - ám chỉ các model AI mới đang có vấn đề về việc tự tạo thuật ngữ mới mà không giải thích.\n\n**3. Sản phẩm mới tích hợp GPT-5**\n- @tulexaicom giới thiệu trang landing page avatar với giá $11/tháng, tích hợp GPT-5, Claude, DALL·E và Sora trong cùng subscription.\n\n**4. Đề cập GPT-5.5-Codex Spark**\n- Một tweet tiếng Nhật đề cập đến \"GPT-5.5-Codex Spark\" được mô tả là \"coding Agent mạnh nhất\".\n\n**Nhận xét:** Hiện tại trên Twitter, phần lớn thảo luận về GPT-5 xoay quanh:\n- Quảng cáo chia sẻ tài khoản giá rẻ\n- So sánh giữa các model AI\n- Tích hợp vào sản phẩm mới\n\nChưa có nhiều tin tức chính thức hoặc thảo luận chuyên sâu về tính năng của GPT-5 trong kết quả tìm kiếm này.",
+  "total_rounds": 2,
+  "total_tool_calls": 1,
+  "steps": [
+    {
+      "step": 1,
+      "action": "tool_call",
+      "tool": "social_search",
+      "args": {
+        "query": "GPT-5",
+        "search_type": "Latest",
+        "limit": 10
+      },
+      "result_preview": "Found 10 items: @byjaeje gpt plus sehari 4.5k, 3 hari 9k, 5 hari 14k, 7 hari 17k, 12 hari 25k",
+      "result_full": {
+        "tool": "search_tweets",
+        "query": "GPT-5",
+        "search_type": "Latest",
+        "items": [
+          {
+            "title": "@byjaeje gpt plus sehari 4.5k, 3 hari 9k, 5 hari 14k, 7 hari 17k, 12 hari 25k",
+            "summary": "@byjaeje gpt plus sehari 4.5k, 3 hari 9k, 5 hari 14k, 7 hari 17k, 12 hari 25k",
+            "url": "https://x.com/echan_nct/status/2061738480489877718",
+            "source": "@echan_nct",
+            "date": "Tue Jun 02 09:15:33 +0000 2026",
+            "metrics": {
+              "favorites": 0,
+              "retweets": 0,
+              "views": "7"
+            }
+          },
+          {
+            "title": "最強のコーディングAgentが誕生してしまう🥹　だからキャンペーンは、5/31まででよかったのか。",
+            "summary": "最強のコーディングAgentが誕生してしまう🥹　だからキャンペーンは、5/31まででよかったのか。\n&gt;GPT-5.5-Codex Spark",
+            "url": "https://x.com/BrownPome/status/2061737740107207055",
+            "source": "@BrownPome",
+            "date": "Tue Jun 02 09:12:37 +0000 2026",
+            "metrics": {
+              "favorites": 0,
+              "retweets": 0,
+              "views": "19"
+            }
+          },
+          {
+            "title": "Chat GPT plus ✏️",
+            "summary": "Chat GPT plus ✏️\n\nเมลร้าน หาร5 เมลปิดเคลม\nใช้โมเดล GPT-5,GPT4o\n\nโปร - 30 มิถุนายน\n\n07 วัน 𓏔 50 บาท \n┈┈┈┈┈┈┈┈\n30 วัน 𓏔 179 บาท ⚠️\n꒰ รีnวิตเหลือ 109 บาท ꒱\n\n𓈈 สั่งซื้อ = \nhttps://t.co/k3pYkkn4RG\n “ thx u for Oder”\n\n#หารchatgpt #หารแชทจีพีที \n#หารchatgptplus สิบห้า",
+            "url": "https://x.com/europedefen4t41/status/2061737398770528765",
+            "source": "@europedefen4t41",
+            "date": "Tue Jun 02 09:11:15 +0000 2026",
+            "metrics": {
+              "favorites": 0,
+              "retweets": 0,
+              "views": "7"
+            }
+          },
+          {
+            "title": "𝗖𝗵𝗮𝘁 𝗚𝗣𝗧 𝗽𝗹𝘂𝘀",
+            "summary": "𝗖𝗵𝗮𝘁 𝗚𝗣𝗧 𝗽𝗹𝘂𝘀\n\n𐙚 แบบ 30 วัน\nเมลหาร (3) — 129฿\n\n💬โมเดล GPT-5, GPT4o, รับประกันเคลมเมลปิดภายใน 20 วัน\n\nʰ͙ᵉ͙ˡ͙ˡ͙ᵒ͙ สั่งซื้อ line ลิ้งค์หน้าไบโอน้า\n\n⁠#หารChatGPT ⁠⁠#ChatGPTPlus⁠ #ChatGPTราคาถูก⁠",
+            "url": "https://x.com/kcrayonstore/status/2061736334637793757",
+            "source": "@kcrayonstore",
+            "date": "Tue Jun 02 09:07:02 +0000 2026",
+            "metrics": {
+              "favorites": 0,
+              "retweets": 0,
+              "views": "15"
+            }
+          },
+          {
+            "title": "@Fridahnjer49769 Surely chat gpt knows more.🤡🤡🤡🤡🤡 I don't know who is the bigger idiot. Cornacardi who comes up with suc",
+            "summary": "@Fridahnjer49769 Surely chat gpt knows more.🤡🤡🤡🤡🤡 I don't know who is the bigger idiot. Cornacardi who comes up with such ridiculous lies. Or her 5 fans who believe her. You've been in hysteria and panic for two weeks. There's a reason, right?🤣🤣🤣🤣The horns are coming ,stupid bitch,",
+            "url": "https://x.com/letti1109/status/2061734250102043032",
+            "source": "@letti1109",
+            "date": "Tue Jun 02 08:58:45 +0000 2026",
+            "metrics": {
+              "favorites": 0,
+              "retweets": 0,
+              "views": "3"
+            }
+          },
+          {
+            "title": "Opus4.8はGPT-5.~系より重篤なアスペルガーになっている。",
+            "summary": "Opus4.8はGPT-5.~系より重篤なアスペルガーになっている。\n勝手に用語を新設して説明なしに使ったりする。\nこちら側が持っている情報を想像できない。",
+            "url": "https://x.com/helloniania/status/2061733655857558014",
+            "source": "@helloniania",
+            "date": "Tue Jun 02 08:56:23 +0000 2026",
+            "metrics": {
+              "favorites": 0,
+              "retweets": 0,
+              "views": "10"
+            }
+          },
+          {
+            "title": "When you tell Chat GPT,  \"explain for me like I’m a 5 yr old\" 😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂 https://t.co/ytd2ReDJks",
+            "summary": "When you tell Chat GPT,  \"explain for me like I’m a 5 yr old\" 😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂 https://t.co/ytd2ReDJks",
+            "url": "https://x.com/AgathaAkullu/status/2061733281431761359",
+            "source": "@AgathaAkullu",
+            "date": "Tue Jun 02 08:54:54 +0000 2026",
+            "metrics": {
+              "favorites": 1,
+              "retweets": 0,
+              "views": "19"
+            }
+          },
+          {
+            "title": "The avatar landing page I just shipped:",
+            "summary": "The avatar landing page I just shipped:\n\nhttps://t.co/qkbsTtx6wi\n\nHeyGen / Synthesia alternative for $11/mo (vs $22-29 for them alone). Comes bundled with GPT-5, Claude, DALL·E and Sora in the same subscription.\n\nTried it? Would love feedback - what is missing, what feels off.",
+            "url": "https://x.com/tulexaicom/status/2061730717017448520",
+            "source": "@tulexaicom",
+            "date": "Tue Jun 02 08:44:42 +0000 2026",
+            "metrics": {
+              "favorites": 0,
+              "retweets": 0,
+              "views": "58"
+            }
+          },
+          {
+            "title": "@CliffMaffe7530 🏝️ CHAT GPT PLUS  ",
+            "summary": "@CliffMaffe7530 🏝️ CHAT GPT PLUS  \n\n    30 DAY  หาร 4  120 Bath.\n    30 DAY หาร 5 100 Bath \n\nสั่งซื้อแอดไลน์ : @961vnegl\n\n☃️ รับเคลม ดูแลตลอดการใช้งาน\n\n#หารแชทgpt #หารchatgpt #หารแชทจีพีที #chatgptplus 🍀🐸",
+            "url": "https://x.com/BKrabel59745/status/2061730381800644707",
+            "source": "@BKrabel59745",
+            "date": "Tue Jun 02 08:43:22 +0000 2026",
+            "metrics": {
+              "favorites": 0,
+              "retweets": 0,
+              "views": "25"
+            }
+          },
+          {
+            "title": "🏝️ CHAT GPT PLUS  ",
+            "summary": "🏝️ CHAT GPT PLUS  \n\n    30 DAY  หาร 4  120 Bath.\n    30 DAY หาร 5 100 Bath \n\nสั่งซื้อแอดไลน์ : @961vnegl\n\n☃️ รับเคลม ดูแลตลอดการใช้งาน\n\n#หารแชทgpt #หารchatgpt #หารแชทจีพีที #chatgptplus 🍀🐸",
+            "url": "https://x.com/CliffMaffe7530/status/2061730147611676911",
+            "source": "@CliffMaffe7530",
+            "date": "Tue Jun 02 08:42:26 +0000 2026",
+            "metrics": {
+              "favorites": 0,
+              "retweets": 0,
+              "views": "26"
+            }
+          }
+        ]
+      },
+      "has_error": false
+    }
+  ]
+}

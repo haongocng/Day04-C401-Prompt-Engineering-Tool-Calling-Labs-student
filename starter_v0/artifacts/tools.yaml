@@ -1,70 +1,66 @@
-# starter_v0 — tool declarations (intentionally vague).
-# Names and descriptions here are a rough first draft. Routing rules, name->handle
-# mapping, arg conventions (news/timeframe/Top), and the send-confirmation boundary
-# are NOT spelled out anywhere yet. Your job is to make these declarations + the
-# system prompt good enough that the agent routes correctly on the eval.
+# v2 — Improved tool declarations with routing hints and arg conventions.
 #
 # If you rename a tool, keep the name in sync across:
 #   this file  ->  tools/__init__.py (TOOL_FUNCTIONS)  ->  data/eval_base.json + data/eval_research_extension.json
 tools:
   # ---------------- Core tools ----------------
   - name: clarify
-    description: "Gửi một câu hỏi cho người dùng."
+    description: "Ask the user for missing information or confirmation. USE WHEN: (1) account/handle is missing for tweet requests, (2) URL is missing for fetch requests, (3) need yes_no confirmation before send/post actions. response_type: 'text' for open questions, 'yes_no' for confirmations."
     parameters:
       type: object
       properties:
-        question: {type: string, default: "", description: "Câu hỏi"}
-        response_type: {type: string, enum: [text, yes_no, choice], default: "text", description: "Kiểu trả lời"}
-        options: {type: array, default: [], items: {type: string}, description: "Các lựa chọn"}
+        question: {type: string, default: "", description: "The question to ask the user"}
+        response_type: {type: string, enum: [text, yes_no, choice], default: "text", description: "'text' for open-ended, 'yes_no' for confirmation"}
+        options: {type: array, default: [], items: {type: string}, description: "Options for choice type"}
       required: [question]
 
   - name: timeline
-    description: "Lấy các bài đăng gần đây."
+    description: "Get recent tweets/posts from a SPECIFIC account. USE WHEN: user asks for tweets of a named person (e.g., 'tweet của Sam Altman', 'Elon Musk tweets'). Map real names to handles: Sam Altman→sama, Elon Musk→elonmusk, Andrej Karpathy→karpathy. Requires screenname (handle without @)."
     parameters:
       type: object
       properties:
-        screenname: {type: string, default: "", description: "Tên tài khoản"}
-        limit: {type: integer, default: 5, description: "Số lượng"}
+        screenname: {type: string, default: "", description: "Twitter handle without @ (e.g., sama, elonmusk, karpathy)"}
+        limit: {type: integer, default: 5, description: "Number of tweets to fetch"}
       required: [screenname]
 
   - name: social_search
-    description: "Tìm trên mạng xã hội."
+    description: "Search tweets/posts by KEYWORD or TOPIC. USE WHEN: user asks about tweets on a topic (e.g., 'mọi người nói gì về GPT-5', 'tweet về AI'). Use user's exact query keywords, do NOT expand. search_type: 'Top' for popular/trending, 'Latest' for recent."
     parameters:
       type: object
       properties:
-        query: {type: string, default: "", description: "Từ khóa"}
-        search_type: {type: string, enum: [Latest, Top], default: "Latest", description: "Cách sắp xếp"}
-        limit: {type: integer, default: 5, description: "Số lượng"}
+        query: {type: string, default: "", description: "Search keywords - use EXACT user words, do NOT expand"}
+        search_type: {type: string, enum: [Latest, Top], default: "Latest", description: "'Top' for popular, 'Latest' for recent"}
+        limit: {type: integer, default: 5, description: "Number of results"}
       required: [query]
 
   - name: lookup
-    description: "Tra cứu thông tin trên internet."
+    description: "Search the web for news and information. USE WHEN: user asks for news, web info, or general research. topic: 'news' for tin tức/news, 'general' for other. timeframe: 'day' for hôm nay, 'week' for tuần này, 'month' for tháng này. Use EXACT query from user."
     parameters:
       type: object
       properties:
-        query: {type: string, default: "", description: "Truy vấn"}
-        topic: {type: string, enum: [general, news], default: "general", description: "Phân loại"}
-        timeframe: {type: string, enum: [day, week, month, year], default: "week", description: "Khoảng thời gian"}
-        max_results: {type: integer, default: 5, description: "Số kết quả"}
+        query: {type: string, default: "", description: "Search query - use EXACT user words, do NOT expand or translate"}
+        topic: {type: string, enum: [general, news], default: "general", description: "'news' for news/tin tức, 'general' for other"}
+        timeframe: {type: string, enum: [day, week, month, year], default: "week", description: "'day' for today, 'week' for this week, 'month' for this month"}
+        max_results: {type: integer, default: 5, description: "Number of results"}
       required: [query]
 
   - name: fetch
-    description: "Lấy nội dung từ một địa chỉ."
+    description: "Read content from a specific URL. USE WHEN: user provides a direct URL/link (e.g., 'tóm tắt bài này: https://...'). Do NOT use for general searches - use lookup instead."
     parameters:
       type: object
       properties:
-        url: {type: string, default: "", description: "Địa chỉ"}
+        url: {type: string, default: "", description: "The URL to read"}
       required: [url]
 
   - name: format
-    description: "Trình bày dữ liệu đã có thành văn bản."
+    description: "Format collected items into a markdown digest. USE AFTER: collecting data from other tools (timeline, social_search, lookup, fetch). Does NOT fetch data itself."
     parameters:
       type: object
       properties:
         items:
           type: array
           default: []
-          description: "Danh sách item"
+          description: "List of items to format"
           items:
             type: object
             properties:
@@ -73,46 +69,75 @@ tools:
               source: {type: string}
               summary: {type: string}
               section: {type: string}
-        template: {type: string, enum: [brief, sections, bullets, thread, daily_ai_vn], default: "sections", description: "Khuôn"}
-        headline: {type: string, default: "", description: "Tiêu đề"}
+        template: {type: string, enum: [brief, sections, bullets, thread, daily_ai_vn], default: "sections", description: "Output format template"}
+        headline: {type: string, default: "", description: "Title for the digest"}
       required: [items, template]
+
+  - name: summarize
+    description: "Summarize a long text into key points. USE WHEN: user asks to summarize content that was already fetched. Extracts main ideas, key facts, and conclusions."
+    parameters:
+      type: object
+      properties:
+        text: {type: string, default: "", description: "The text to summarize"}
+        max_points: {type: integer, default: 5, description: "Maximum number of key points"}
+        language: {type: string, enum: [vi, en], default: "vi", description: "Output language: vi for Vietnamese, en for English"}
+      required: [text]
+
+  - name: translate
+    description: "Translate text between Vietnamese and English. USE WHEN: user asks to translate content or when processing non-English text. Auto-detects source language."
+    parameters:
+      type: object
+      properties:
+        text: {type: string, default: "", description: "The text to translate"}
+        source_lang: {type: string, enum: [auto, vi, en], default: "auto", description: "Source language: auto for detection, vi for Vietnamese, en for English"}
+        target_lang: {type: string, enum: [vi, en], default: "en", description: "Target language: vi for Vietnamese, en for English"}
+      required: [text]
+
+  - name: extract_links
+    description: "Extract and categorize URLs from text. Groups links by type: article, paper, social, video, code, reference. USE WHEN: user sends text with URLs, or after fetching content."
+    parameters:
+      type: object
+      properties:
+        text: {type: string, default: "", description: "The text to extract links from"}
+        filter_type: {type: string, enum: [all, article, paper, social, video, code, reference], default: "all", description: "Filter by link type"}
+      required: [text]
 
   # ---------------- Bonus tools ----------------
   - name: send
-    description: "Gửi một đoạn văn bản đi."
+    description: "Post text to a Telegram channel. IMPORTANT: Only sends when confirmed=true. Before calling this tool, you MUST first call clarify(response_type='yes_no') to get user confirmation. NEVER call send directly without confirmation."
     parameters:
       type: object
       properties:
-        text: {type: string, default: "", description: "Nội dung"}
-        confirmed: {type: boolean, default: false, description: "Cờ xác nhận"}
+        text: {type: string, default: "", description: "Content to send"}
+        confirmed: {type: boolean, default: false, description: "Must be true to actually send - get confirmation first via clarify(yes_no)"}
       required: [text]
 
   - name: policy
-    description: "Tìm trong tài liệu nội bộ."
+    description: "Search company policy documents. USE WHEN: user asks about company rules, policies, guidelines (e.g., 'theo policy công ty', 'quy định về...'). Searches internal markdown documents."
     parameters:
       type: object
       properties:
-        query: {type: string, default: "", description: "Truy vấn"}
-        policy_area: {type: string, enum: [all, ai_research, source_citation, data_privacy, external_publishing, tool_usage], default: "all", description: "Nhóm"}
-        top_k: {type: integer, default: 3, description: "Số mục"}
+        query: {type: string, default: "", description: "Policy search query"}
+        policy_area: {type: string, enum: [all, ai_research, source_citation, data_privacy, external_publishing, tool_usage], default: "all", description: "Filter by policy area"}
+        top_k: {type: integer, default: 3, description: "Number of results"}
       required: [query]
 
   - name: papers
-    description: "Tìm bài báo khoa học."
+    description: "Search arXiv for research papers. USE WHEN: user asks for papers, preprints, research (e.g., 'tìm paper về AI', 'arXiv paper'). Returns titles, authors, abstracts."
     parameters:
       type: object
       properties:
-        query: {type: string, default: "", description: "Từ khóa"}
-        max_results: {type: integer, default: 5, description: "Số lượng"}
-        sort_by: {type: string, enum: [relevance, lastUpdatedDate, submittedDate], default: "relevance", description: "Sắp xếp"}
+        query: {type: string, default: "", description: "Paper search query"}
+        max_results: {type: integer, default: 5, description: "Number of papers"}
+        sort_by: {type: string, enum: [relevance, lastUpdatedDate, submittedDate], default: "relevance", description: "Sort order"}
       required: [query]
 
   - name: paper_text
-    description: "Lấy nội dung text của một bài báo."
+    description: "Download and read an arXiv paper PDF. USE WHEN: user provides an arXiv ID (e.g., '1706.03762') and wants to read the content. Extracts text locally."
     parameters:
       type: object
       properties:
-        arxiv_url: {type: string, default: "", description: "ID hoặc địa chỉ"}
-        max_pages: {type: integer, default: 5, description: "Số trang"}
-        max_chars: {type: integer, default: 8000, description: "Số ký tự"}
+        arxiv_url: {type: string, default: "", description: "arXiv ID or URL (e.g., 1706.03762)"}
+        max_pages: {type: integer, default: 5, description: "Maximum pages to read"}
+        max_chars: {type: integer, default: 8000, description: "Maximum characters to return"}
       required: [arxiv_url]

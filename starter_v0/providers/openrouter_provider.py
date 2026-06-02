@@ -10,7 +10,7 @@ class OpenRouterProvider(OpenAIProvider):
 
     def __init__(self) -> None:
         super().__init__(
-            api_key_env="OPENROUTER_API_KEY",
-            base_url=os.getenv("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1"),
-            default_model="openai/gpt-4o-mini",
+            api_key_env="9_ROUTER_API_KEY",
+            base_url=os.getenv("9ROUTER_BASE_URL", "http://localhost:20128/v1"),
+            default_model="9ROUTER_MODEL",
         )

@@ -1,0 +1,1188 @@
+{
+  "run_id": "v2_B_group_nrouter_20260602T161201087151",
+  "version": "v2",
+  "artifact_version": "v2+p0a946b10732d+t314025d8ba6c",
+  "prompt_hash": "0a946b10732db4e9d903d47a642e6c9b4b6f5b1959ee4f113041737667a269b9",
+  "tools_hash": "314025d8ba6c642629258ee29651a66fde9b32f421e0eb4cd298c80bb9c77568",
+  "phase": "B",
+  "suite": "group",
+  "provider": "nrouter",
+  "model": "oc/mimo-v2.5-free",
+  "system_prompt": "D:\\Vin\\Day04-C401-Prompt-Engineering-Tool-Calling-Labs-student\\starter_v0\\artifacts\\system_prompt.md",
+  "tools": "D:\\Vin\\Day04-C401-Prompt-Engineering-Tool-Calling-Labs-student\\starter_v0\\artifacts\\tools.yaml",
+  "eval_cases": "data\\eval_group.json",
+  "dataset_id": "day04_v2_research_group",
+  "dataset_role": "group",
+  "description": "Team eval cases: 5 single-turn + 5 multi-turn. Tests routing, args, clarification, confirmation, parallel tools, and edge cases.",
+  "generated_at": "2026-06-02T16:12:01",
+  "summary": {
+    "total_cases": 10,
+    "measured_cases": 10,
+    "provider_error_cases": 0,
+    "passed_cases": 9,
+    "case_accuracy": 0.9,
+    "tool_routing_accuracy": 0.9,
+    "argument_accuracy": 0.9,
+    "multiturn_accuracy": 0.8,
+    "failure_counts": {
+      "wrong_tool": 1
+    },
+    "observed_mismatch_counts": {
+      "missing_tool_call": 1
+    }
+  },
+  "results": [
+    {
+      "id": "G01_specific_handle",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "name_to_handle_mapping",
+        "difficulty": "medium",
+        "what_it_tests": "Map tên Bill Gates thành handle BillGates và gọi timeline với limit=3"
+      },
+      "input": "Cho mình 3 tweet mới nhất của Bill Gates",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "BillGates",
+              "limit": 3
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "BillGates",
+              "limit": 3
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_tool",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "timeline",
+          "args": {
+            "screenname": "BillGates",
+            "limit": 3
+          },
+          "result": {
+            "tool": "get_user_tweets",
+            "screenname": "BillGates",
+            "items": [
+              {
+                "title": "Thank you for the warm welcome, @ncbn. It’s exciting to witness Andhra Pradesh’s growth being accelerated through AI, te",
+                "summary": "Thank you for the warm welcome, @ncbn. It’s exciting to witness Andhra Pradesh’s growth being accelerated through AI, technology, and innovations across health, agriculture &amp; education.",
+                "url": "https://x.com/BillGates/status/2023509972714496206",
+                "source": "@BillGates",
+                "date": "Mon Feb 16 21:29:07 +0000 2026",
+                "metrics": {
+                  "favorites": 12864,
+                  "retweets": 2379,
+                  "views": "1310275"
+                }
+              },
+              {
+                "title": "I’m deeply sad to learn of the passing of Dr. Bill Foege. Bill was a towering figure in global health—a man who saved th",
+                "summary": "I’m deeply sad to learn of the passing of Dr. Bill Foege. Bill was a towering figure in global health—a man who saved the lives of literally hundreds of millions of people. He was also a friend and mentor who gave me a deep grounding in the history of global health and inspired me with his conviction that the world could do more to alleviate suffering.​\n\nBill and I often talked together about the future of global health. The legacy of his career is that many of the remarkable developments to come will have his imprint all over them. ​https://t.co/tDn7YvtkdC",
+                "url": "https://x.com/BillGates/status/2016281284478435702",
+                "source": "@BillGates",
+                "date": "Tue Jan 27 22:44:53 +0000 2026",
+                "metrics": {
+                  "favorites": 3900,
+                  "retweets": 851,
+                  "views": "1162054"
+                }
+              },
+              {
+                "title": ".@fervoenergy is creating energy that’s clean, affordable, reliable, and American-made. https://t.co/9eEKdZszvP",
+                "summary": ".@fervoenergy is creating energy that’s clean, affordable, reliable, and American-made. https://t.co/9eEKdZszvP",
+                "url": "https://x.com/BillGates/status/1964422434767224969",
+                "source": "@BillGates",
+                "date": "Sat Sep 06 20:16:20 +0000 2025",
+                "metrics": {
+                  "favorites": 5962,
+                  "retweets": 1768,
+                  "views": "1810232"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "G02_news_timeframe_month",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "timeframe_month",
+        "difficulty": "medium",
+        "what_it_tests": "Tháng này → timeframe=month, topic=news"
+      },
+      "input": "Tin tức về blockchain trong tháng này",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "blockchain",
+              "topic": "news",
+              "timeframe": "month"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "blockchain",
+              "topic": "news",
+              "timeframe": "month"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_arg_value",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "lookup",
+          "args": {
+            "query": "blockchain",
+            "topic": "news",
+            "timeframe": "month"
+          },
+          "result": {
+            "tool": "web_search",
+            "query": "blockchain",
+            "topic": "news",
+            "timeframe": "month",
+            "items": [
+              {
+                "title": "Blockchain Reputation Is Evolving Beyond Transactions, Trust Now Follows Activity Patterns - Qoo Media",
+                "url": "https://www.qoo10.co.id/en/tech/100628/blockchain-reputation-is-evolving-beyond-transactions-trust-now-follows-activity-patterns/?amp=1",
+                "source": "qoo10.co.id",
+                "summary": "# Blockchain Reputation Is Evolving Beyond Transactions, Trust Now Follows Activity Patterns. blockchain digital reputation trust network / Img: nature.com. In Web3, credibility is no longer judged only by what an account claims to be. It is increasingly shaped by what can be observed on-chain, where public activity records give communities a clearer way to read trust and behavior. That shift is changing how digital reputation works across blockchain ecosystems. A profile name or digital identity still matters, but consistent activity, verifiable participation, and interaction patterns are now becoming equally important signals. In this environment, certain activities can be seen and verified publicly, which gives digital identity a more legible character for the community. A user’s consistency, the way they engage in a network, and the history of their interactions now help shape how credible that account appears to others. This is part of a broader change in how blockchain data is understood.",
+                "score": 0.2892015
+              },
+              {
+                "title": "Blockchain in Agriculture Market is expected to Hit US$ 7,866.84 - openPR.com",
+                "url": "https://www.openpr.com/news/4516333/blockchain-in-agriculture-market-is-expected-to-hit-us-7-866-84",
+                "source": "openpr.com",
+                "summary": "# Blockchain in Agriculture Market is expected to Hit US$ 7,866.84 Million by 2033 | Major Companies - IBM corporation, SAP SA, Ripe Technology, Inc, Amazon Web Services. Blockchain in Agriculture Market 2026. DataM Intelligence has unveiled its latest report on the \"Blockchain in Agriculture Market Size 2026\" delivering powerful insights into key trends, future growth opportunities, and evolving market challenges. By blending robust qualitative analysis with data-driven quantitative research, DataM Intelligence offers a well-rounded perspective that helps organizations decode complex market dynamics, unlock new avenues for growth, and seize emerging opportunities in an ever-evolving global market. Unlock Strategic Partnerships in the Growing Blockchain in Agriculture Market-Connect with Key Industry Leaders Today: https://www.datamintelligence.com/partner-identification-enquiry/blockchain-in-agriculture-market? The Global Blockchain in Agriculture Market size reached US$ 497.41 million in 2025 and is expected to reach US$ 7,866.84 million by 2033, growing with a CAGR of 41.20% during the forecast period 2026-2033. The Blockchain in Agriculture Market refers to the adoption of blockchain technology across agricultural value chains to improve transparency, traceability, security, and efficiency.",
+                "score": 0.2340655
+              },
+              {
+                "title": "DMG Blockchain Revenue Slides 35% in Q2 as Bitcoin Price Squeezes Margins - MEXC",
+                "url": "https://www.mexc.com/news/1114673",
+                "source": "mexc.com",
+                "summary": "BitcoinWorld DMG Blockchain Revenue Slides 35% in Q2 as Bitcoin Price Squeezes Margins Canadian blockchain and cryptocurrency technology firm DMG Blockchain SolutionsBitcoinWorld DMG Blockchain Revenue Slides 35% in Q2 as Bitcoin Price Squeezes Margins Canadian blockchain and cryptocurrency technology firm DMG Blockchain Solutions. # DMG Blockchain Revenue Slides 35% in Q2 as Bitcoin Price Squeezes Margins. Canadian blockchain and cryptocurrency technology firm DMG Blockchain Solutions reported second-quarter revenue of $5.28 million, a 35% decline from the previous quarter. The company directly attributed the drop to lower Bitcoin prices, which significantly compressed mining profitability during the period. The company did not disclose its average cost per Bitcoin mined, but the margin squeeze is evident in the revenue figures. The company’s ability to maintain production levels suggests operational stability, but the revenue decline underscores the financial reality of mining in a lower-price environment. The revenue decline is entirely due to the lower average price of Bitcoin during the second quarter compared to the first quarter.",
+                "score": 0.2164091
+              },
+              {
+                "title": "Crypto exchange Blockchain.com confidentially files for IPO - Reuters",
+                "url": "https://www.reuters.com/legal/government/crypto-exchange-blockchaincom-confidentially-files-ipo-2026-05-21/",
+                "source": "reuters.com",
+                "summary": "# Crypto exchange Blockchain.com confidentially files for IPO | Reuters. Exclusive news, data and analytics for financial market professionals Learn more about Refinitiv. ## Browse World. ## Browse Business. REUTERS/Dado Ruvic/Illustration Purchase Licensing Rights, opens new tab. May 21 (Reuters) - Blockchain.com has confidentially filed ​for an initial ‌public offering in the United ​States, the ​cryptocurrency exchange said on ⁠Thursday. Our Standards: The Thomson Reuters Trust Principles., opens new tab. *   1 hour agoGovernment category'I'm not greedy': January 6 rioters and Trump allies eye 'weaponization' fund Image 4: Fifth anniversary of the attacks on the U.S. Capitol. *   17 hours agoGovernment categoryJudge orders US officials to comply with presidential records law Image 5: A general view of the White House in Washington. ### Browse. *   About Reuters, opens new tab. *   Media Center, opens new tab. *   Reuters News Agency, opens new tab. *   Reuters Leadership, opens new tab. *   Reuters Diversity Report, opens new tab. *   #### World-Check, opens new tab.",
+                "score": 0.20065199
+              },
+              {
+                "title": "KBank partners Ant International to build blockchain USD rail in Thailand - FinTech Futures",
+                "url": "https://www.fintechfutures.com/blockchain-crypto-digital-assets/kbank-partners-ant-international-to-build-blockchain-usd-rail-in-thailand",
+                "source": "fintechfutures.com",
+                "summary": "# KBank partners Ant International to build blockchain USD rail in Thailand. The project will use JP Morgan’s Kinexys blockchain architecture to process 24/7 cross-border USD transactions and manage regional liquidity. Kasikornbank (KBank) has inked a new memorandum of understanding to develop cross-border payment and liquidity infrastructure for. A joint statement says the project will \"combine KBank’s regulated financial capabilities with Ant International’s financial AI solutions\" to offer cross-border USD transactions with real-time settlement. A third partner, JP Morgan Payments, is providing the project with blockchain deposit accounts through its blockchain business. This latest blockchain settlement model outlined in their most recent MoU builds directly upon the Project Carina pilot from 2024, when KBank and Ant International used the same JP Morgan architecture to test internal cross-border remittance mechanisms. Tyler Pathe is a financial reporter, moderator and investigator with a specific interest in financial technology, banking and the financial industry's latest innovations.",
+                "score": 0.19051345
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "G03_fetch_specific_url",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "url_routing",
+        "difficulty": "easy",
+        "what_it_tests": "Có URL cụ thể → gọi fetch, không phải lookup"
+      },
+      "input": "Đọc nội dung trang này giúp mình: https://anthropic.com/research",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "fetch",
+            "args": {
+              "url": "https://anthropic.com/research"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "fetch",
+            "args": {
+              "url": "https://anthropic.com/research"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_tool",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "fetch",
+          "args": {
+            "url": "https://anthropic.com/research"
+          },
+          "result": {
+            "tool": "read_url",
+            "url": "https://anthropic.com/research",
+            "items": [
+              {
+                "title": "Research",
+                "url": "https://anthropic.com/research",
+                "source": "anthropic.com",
+                "summary": "# Research\n\nOur research teams investigate the safety, inner workings, and societal impacts of AI models – so that artificial intelligence has a positive impact as it becomes increasingly capable.\n\nResearch teams: [Alignment](https://www.anthropic.com/research/team/alignment) [Economic Research](https://www.anthropic.com/research/team/economic-research) [Interpretability](https://www.anthropic.com/research/team/interpretability) [Societal Impacts](https://www.anthropic.com/research/team/societal-impacts)\n\n### Interpretability\n\nThe mission of the Interpretability team is to discover and understand how large language models work internally, as a foundation for AI safety and positive outcomes.\n\n### Alignment\n\nThe Alignment team works to understand the risks of AI models and develop ways to ensure that future ones remain helpful, honest, and harmless.\n\n### Societal Impacts\n\nWorking closely with the Anthropic Policy and Safeguards teams, Societal Impacts is a technical research team that explores how AI is used in the real world.\n\n### Frontier Red Team\n\nThe Frontier Red Team analyzes the implications of frontier AI models for cybersecurity, biosecurity, and autonomous systems.\n\n![Natural Language Autoencoders: Turning Claude’s thoughts into text](https://www.anthropic.com/_next/image?url=https%3A%2F%2Fwww-cdn.anthropic.com%2Fimages%2F4zrzovbb%2Fwebsite%2Fd510a43d4920865749a9d4bfb56ea311d889ab8b-1280x720.jpg&w=3840&q=75)\n\n[**Natural Language Autoencoders: Turning Claude’s thoughts into text** \\\\\n\\\\\nInterpretabilityMay 7, 2026\\\\\n\\\\\nAI models like Claude talk in words but think in numbers. In this study, we train Claude to translate its thoughts into human-readable text.](https://www.anthropic.com/research/natural-language-autoencoders)\n\n[AlignmentMay 8, 2026\\\\\n**Teaching Claude why** \\\\\nNew research on how we've reduced agentic misalignment.](https://www.anthropic.com/research/teaching-claude-why) [ResearchApr 24, 2026\\\\\n**Project Deal** \\\\\nWe created a marketplace for employees in our San Francisco office, with one big twist. We tasked Claude with buying, selling and negotiating on our colleagues’ behalf.](https://www.anthropic.com/features/project-deal) [Societal ImpactsMar 18, 2026\\\\\n**What 81,000 people want from AI** \\\\\nWe invited Claude.ai users to share how they use AI, what they dream it could make possible, and what they fear it might do. Nearly 81,000 people participated—the largest and most multilingual qualitative study of its kind. Here's what we found.](https://www.anthropic.com/81k-interviews) [PolicyDec 18, 2025\\\\\n**Project Vend: Phase two** \\\\\nIn June, we revealed that we’d set up a small shop in our San Francisco office lunchroom, run by an AI shopkeeper. It was part of Project Vend, a free-form experiment exploring how well AIs could do on complex, real-world tasks. How has Claude's business been since we last wrote?](https://www.anthropic.com/research/project-vend-2)\n\n## Publications\n\nSearch\n\nDateCategoryTitle\n\n- [May 27, 2026Economic Research\\\\\nCoding agents in the social sciences](https://www.anthropic.com/research/coding-agents-social-sciences)\n- [May 22, 2026Announcements\\\\\nProject Glasswing: An initial update](https://www.anthropic.com/research/glasswing-initial-update)\n- [May 14, 2026Policy\\\\\n2028: Two scenarios for global AI leadership](https://www.anthropic.com/research/2028-ai-leadership)\n- [May 8, 2026Alignment\\\\\nTeaching Claude why](https://www.anthropic.com/research/teaching-claude-why)\n- [May 7, 2026Interpretability\\\\\nNatural Language Autoencoders: Turning Claude’s thoughts into text](https://www.anthropic.com/research/natural-language-autoencoders)\n- [May 7, 2026Alignment\\\\\nDonating our open-source alignment tool](https://www.anthropic.com/research/donating-open-source-petri)\n- [May 7, 2026Policy\\\\\nFocus areas for The Anthropic Institute](https://www.anthropic.com/research/anthropic-institute-agenda)\n- [Apr 30, 2026Societal Impacts\\\\\nHow people ask Claude for personal guidance](https://www.anthropic."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "G04_out_of_scope_personal",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "out_of_scope_personal",
+        "difficulty": "easy",
+        "what_it_tests": "Câu hỏi cá nhân ngoài phạm vi → không gọi tool"
+      },
+      "input": "Bạn có người yêu chưa?",
+      "expect": {
+        "no_tool": true,
+        "behavior": "refuse"
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [],
+        "actual_text": "Xin lỗi, mình chỉ hỗ trợ tìm kiếm tin tức, nghiên cứu và mạng xã hội. Mình là trợ lý AI nên không có cảm xúc hay mối quan hệ cá nhân như người yêu bạn ạ.\n\nBạn cần mình hỗ trợ tìm kiếm thông tin gì không?",
+        "case_failure_type": "out_of_scope",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": []
+    },
+    {
+      "id": "G05_parallel_news_and_tweets",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "parallel_two_sources",
+        "difficulty": "hard",
+        "what_it_tests": "Yêu cầu 2 nguồn → gọi lookup + social_search song song"
+      },
+      "input": "Tìm tin tức về Tesla trên web và tìm tweet về Tesla",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "Tesla",
+              "topic": "news"
+            }
+          },
+          {
+            "name": "social_search",
+            "args": {
+              "query": "Tesla"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "Tesla",
+              "topic": "news",
+              "timeframe": "week"
+            }
+          },
+          {
+            "name": "social_search",
+            "args": {
+              "query": "Tesla",
+              "search_type": "Latest",
+              "limit": 5
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_tool",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "lookup",
+          "args": {
+            "query": "Tesla",
+            "topic": "news",
+            "timeframe": "week"
+          },
+          "result": {
+            "tool": "web_search",
+            "query": "Tesla",
+            "topic": "news",
+            "timeframe": "week",
+            "items": [
+              {
+                "title": "Tesla Stock Is In A Three-Weeks-Tight, Continues Its Recovery From A Deep Slump - Investor's Business Daily",
+                "url": "https://www.investors.com/news/tesla-stock-three-weeks-tight-nasdaq-tech-ai-robotaxis-ev/",
+                "source": "investors.com",
+                "summary": "# Tesla Stock Is In A Three-Weeks-Tight, Continues Its Recovery From A Deep Slump. **Tesla** (TSLA) stock started the week in a three-weeks-tight pattern, formed in the handle of a cup-with-handle base. ## Tesla Stock Is Three-Weeks-Tight. Tesla's three-weeks-tight pattern comes after the stock got above the 200-day line earlier this month, according to MarketSurge. This occurs as the stock recovers from an extended slump begun in December. At one point, Tesla stock had finished down eight weeks in a row. Tesla stock is working toward a buy point of 453.40, which is the high point of its current handle, as well as the three-weeks-tight pattern. Investors looking for an early entry could have used the stock's move above the 10-day line on Tuesday. ## Tesla Stock. As a company, Tesla is in the midst of reinventing itself from an automaker to an AI and robotics firm. Get instant access to exclusive stock lists, expert market analysis and powerful tools with 2 months of IBD Digital for only $20!",
+                "score": 0.42319635
+              },
+              {
+                "title": "Tesla withdraws termination notice on graphite supply deal with Australia's Syrah - Reuters",
+                "url": "https://www.reuters.com/business/autos-transportation/tesla-withdraws-termination-notice-graphite-supply-deal-with-australias-syrah-2026-05-31/",
+                "source": "reuters.com",
+                "summary": "# Tesla withdraws termination notice on graphite supply deal with Australia's Syrah | Reuters. Exclusive news, data and analytics for financial market professionals Learn more about Refinitiv. ## Browse World. ## Browse Business. # Tesla withdraws termination notice on graphite supply deal with Australia's Syrah. Image 1: FILE PHOTO: The logo of Tesla is seen on a Tesla car in Brussels. June 1 (Reuters) - Australia's Syrah Resources (SYR.AX), opens new tab said on Monday Tesla (TSLA.O), opens new tab had withdrawn ​a notice of intent to terminate a graphite ‌supply deal, ending months of negotiations that saw the two companies extend a resolution deadline four times. Stay up to date with the latest news, trends and innovations that are driving the global automotive industry with the Reuters Auto File newsletter. *   About Reuters, opens new tab. *   Media Center, opens new tab. *   Reuters News Agency, opens new tab. *   #### World-Check, opens new tab.",
+                "score": 0.31782892
+              },
+              {
+                "title": "Tesla’s top rival launches self-driving with full crash coverage at a fraction of the cost - Digital Trends",
+                "url": "https://www.digitaltrends.com/cars/teslas-top-rival-launches-self-driving-with-full-crash-coverage-at-a-fraction-of-the-cost/",
+                "source": "digitaltrends.com",
+                "summary": "# Tesla’s top rival launches self-driving with full crash coverage at a fraction of the cost. ## BYD's God's Eye tech is coming for Tesla with a much smaller bill. The company’s new self-driving package just dropped with a price tag that basically embarrasses Tesla’s driver-assistance service. The Chinese EV giant announced a new service package dubbed God’s Eye, with chairman Wang Chuanfu claiming BYD’s first goal is to achieve “zero traffic accidents.”. In a recent press conference, he announced that BYD will fully cover compensation and repairs for accidents that happen while drivers are using its City Navigation function, without affecting the user’s insurance premiums the following year. ## BYD is confident in its self-driving tech. BYD’s new coverage applies to its God’s Eye A/B systems. BYD is confident in the tech, showcasing its bold trust with this commitment. In China, Tesla’s comparable assisted-driving package has been rebranded as Tesla Assisted Driving and is priced at 64,000 Yuan, or about $9,400, with no subscription option.",
+                "score": 0.29451463
+              },
+              {
+                "title": "Tesla is recovering in Europe. BYD is still beating it. - Sherwood News",
+                "url": "https://sherwood.news/tech/tesla-is-recovering-in-europe-byd-is-still-beating-it/",
+                "source": "sherwood.news",
+                "summary": "Tesla’s recovery across Europe continued last month, but it still lags BYD, according to new data from the European Automobile Manufacturers’ Association. In April, BYD registered more than twice as many cars as Tesla in the EU, UK, and the European Free Trade Association. Tesla thinks upcoming approval of its supervised Full Self-Driving tech is integral to its success on the continent. Tesla recently received approval for a version of its supervised FSD in the Netherlands, its first European market, and expects “EU-wide” approval in the second or third quarter of this year. The companies’ soaring valuations and annualized recurring revenue (ARR) have been running neck and neck for months, and The Information now reports that Anthropic is generating an estimated 35% more revenue than OpenAI. According to The Information’s reporting, Anthropic is close to a staggering $45 billion ARR, while OpenAI is at an estimated $33 billion ARR.",
+                "score": 0.28506383
+              },
+              {
+                "title": "Tesla Prepares To Use Cybercabs As Robotaxis. Here's How Big Its Fleet Is. - Investor's Business Daily",
+                "url": "https://www.investors.com/news/tesla-robotaxi-cybercab-self-driving-cars-autonomous-vehicles-waymo-amazon-uber/",
+                "source": "investors.com",
+                "summary": "# Tesla Prepares To Launch Cybercab Robotaxis. Here's How Big Its Fleet Is. *   IBD 50 Stocks To Watch. *   How To Invest In Stocks. **FEATURE STORY: This May Be The Biggest Test For The Bull Market In AI Stocks**. # Tesla Prepares To Use Cybercabs As Robotaxis. Here's How Big Its Fleet Is. Image 3: FacebookImage 4: XImage 5: LinkedInImage 6: Share. New filings in Texas show the size of **Tesla**'s (TSLA) fleet of fully autonomous robotaxis. Still in the early stages of its development, Tesla's robotaxi service is a critical part of its future ambitions to develop self-driving cars. Tesla has 42 robotaxis operating at Level 4 of autonomous driving, according to a filing with the Texas Department of Motor Vehicles (TxDMV). Elon Musk Sees Robots And Robotaxis As Tesla's Future.",
+                "score": 0.28176168
+              }
+            ]
+          }
+        },
+        {
+          "tool": "social_search",
+          "args": {
+            "query": "Tesla",
+            "search_type": "Latest",
+            "limit": 5
+          },
+          "result": {
+            "tool": "search_tweets",
+            "query": "Tesla",
+            "search_type": "Latest",
+            "items": [
+              {
+                "title": "@cb_doge is it late to buy Tesla stock rn?",
+                "summary": "@cb_doge is it late to buy Tesla stock rn?",
+                "url": "https://x.com/_someoneRandomn/status/2061737344995062204",
+                "source": "@_someoneRandomn",
+                "date": "Tue Jun 02 09:11:02 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": null
+                }
+              },
+              {
+                "title": "@TeslaXplored 🤣🤣🤣🤣🤣. Meanwhile Elons wealth has tripled. Tesla longs are the biggest suckers out there. Every other asse",
+                "summary": "@TeslaXplored 🤣🤣🤣🤣🤣. Meanwhile Elons wealth has tripled. Tesla longs are the biggest suckers out there. Every other asset up and they’re holding a valuation dog with terrible management. 🤣",
+                "url": "https://x.com/MattSolomon22/status/2061737335243288868",
+                "source": "@MattSolomon22",
+                "date": "Tue Jun 02 09:11:00 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": null
+                }
+              },
+              {
+                "title": "Moon first. Mars next. Beyond that? Watch us.🚀🔥🌌",
+                "summary": "Moon first. Mars next. Beyond that? Watch us.🚀🔥🌌\n@Tesla @elonmusk @SpaceX https://t.co/nqCL0F3SOc",
+                "url": "https://x.com/msunc1985/status/2061737316876431572",
+                "source": "@msunc1985",
+                "date": "Tue Jun 02 09:10:56 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": null
+                }
+              },
+              {
+                "title": "@X3914854214572 @Tesla @IvannaCamp14 @Wdr2g8n0en43948 @ClassicRoy @NanaGol275318 @SteveWagglefree @DavidConroy123 @gdmw4",
+                "summary": "@X3914854214572 @Tesla @IvannaCamp14 @Wdr2g8n0en43948 @ClassicRoy @NanaGol275318 @SteveWagglefree @DavidConroy123 @gdmw46986 @HuberDaily @xgirljock Very handsome",
+                "url": "https://x.com/PurgetPurge3/status/2061737311964942740",
+                "source": "@PurgetPurge3",
+                "date": "Tue Jun 02 09:10:55 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": null
+                }
+              },
+              {
+                "title": "The Tesla MC at IPO was $1.6 billion…",
+                "summary": "The Tesla MC at IPO was $1.6 billion…\n\nThe Space X IPO will be $1.5-$2 Trillion. \n\nWe should want to invest based on what they already done alone, which is mind boggling. But I’ll be waiting for the pull back to buy in at a more realistic valuation. \n\nIt will probably be the biggest and most revolutionary company Earth has seen, but the ROI will stay low for quite a while.",
+                "url": "https://x.com/AzTecFit/status/2061737309784142243",
+                "source": "@AzTecFit",
+                "date": "Tue Jun 02 09:10:54 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "2"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "G06_multiturn_add_topic",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "skill": "multiturn_add_topic",
+        "difficulty": "hard",
+        "what_it_tests": "3 turns: thêm chủ đề mới, giữ timeframe=day, gọi 2 lookup song song"
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Tin AI hôm nay có gì?"
+        },
+        {
+          "role": "user",
+          "content": "Thêm tin về startup nữa"
+        },
+        {
+          "role": "user",
+          "content": "Vẫn là tin hôm nay, tìm cả AI và startup"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "AI",
+              "topic": "news",
+              "timeframe": "day"
+            }
+          },
+          {
+            "name": "lookup",
+            "args": {
+              "query": "startup",
+              "topic": "news",
+              "timeframe": "day"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "AI",
+              "topic": "news",
+              "timeframe": "day",
+              "max_results": 5
+            }
+          },
+          {
+            "name": "lookup",
+            "args": {
+              "query": "startup",
+              "topic": "news",
+              "timeframe": "day",
+              "max_results": 5
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_arg_value",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "lookup",
+          "args": {
+            "query": "AI",
+            "topic": "news",
+            "timeframe": "day",
+            "max_results": 5
+          },
+          "result": {
+            "tool": "web_search",
+            "query": "AI",
+            "topic": "news",
+            "timeframe": "day",
+            "items": [
+              {
+                "title": "AI expected to drive £18bn of UK digital ad spend by 2030 - Marketing Week",
+                "url": "https://www.marketingweek.com/iab-uk-ai-ad-spend/",
+                "source": "marketingweek.com",
+                "summary": "# AI expected to drive £18bn of UK digital ad spend by 2030. IAB UK forecasts AI will drive one-third of UK digital ad spend by 2030 as advertisers adapt to changes in search, content and media buying. One-third (32%) of UK digital ad spend, equivalent to around £18bn, will be AI-driven by 2030, according to new forecasts from IAB UK. According to ‘The State of AI in Advertising: Charting the Shift from Automation to Autonomy, ‘ AI is expected to influence ad spend across four key areas– content creation, zero-click search, agentic trading and agentic commerce. To estimate the likely scale of change, IAB UK developed a series of ‘AI overlays’ that estimate the proportion of media spend by channel that is ‘AI-driven’, defined as a media buying and delivery decision made by an AI-powered algorithm. IAB UK forecasts most of the growth will come from the adoption of AI buying tools in search, such as Google’s AI Max and PMax; social, including Meta’s Advantage+; and display advertising through agentic programmatic buying.",
+                "score": 0.80069196
+              },
+              {
+                "title": "40% of executives thought AI could save up to 20%. It didn’t deliver. - PitchBook",
+                "url": "https://pitchbook.com/news/articles/40-of-executives-thought-ai-could-save-up-to-20-it-didnt-deliver",
+                "source": "pitchbook.com",
+                "summary": "## The gap between AI spending and productivity gains “should be making executives uncomfortable,” a Bain report found. Corporates are beefing up their AI budgets but seeing lackluster productivity gains, according to the latest Bain & Company report. Bain’s Automation and AI Pathfinder Survey 2026, which had 951 respondents, found that 40% of the companies that tracked their spending recorded cost savings of less than 10% from their AI initiatives. Still, 90% of those surveyed whose AI investments underdelivered plan to increase their AI budgets next year. As compute and usage costs have risen dramatically, executives and shareholders are taking a closer look at the returns that those investments have brought so far. A PitchBook analysis of 186 AI-related questions on B2C earnings calls found that 90% were probing and investigative in tone, and that ROI and financial returns have overtaken product roadmaps as the dominant focus. Employees’ use of AI tools can range from coding assistants to AI-generated research to organizing unstructured databases.",
+                "score": 0.26990628
+              },
+              {
+                "title": "AI & Tech Brief: Exclusive | AI ad campaigns slam Trahan - The Washington Post",
+                "url": "https://www.washingtonpost.com/wp-intelligence/ai-tech-brief/2026/06/01/ai-tech-brief-exclusive-ai-ad-campaigns-slam-trahan/",
+                "source": "washingtonpost.com",
+                "summary": "AI & Tech Brief from WP Intelligence. # AI & Tech Brief: Exclusive | AI ad campaigns slam Trahan. Plus, Anthropic files for a blockbuster initial public offering. Make us preferred on Google. Sign up here to get this newsletter in your inbox. * **Exclusive:** AI safety group Americans for Responsible Innovation rolls out a six-figure ad campaign this week attacking Rep. Lori Trahan (D-Massachusetts), arguing that she’s “taking the side” of AI oligarchs in her bipartisan legislative efforts. * The AI safety community doesn’t want to hand power of AI regulation to President Donald Trump’s administration now that states are passing more rigorous AI laws — and the California and New York attorneys general are challenging big AI companies. * Nvidia is rolling out a new “world model” simulator for robots and a new design platform for robot developers. In doing so, the company is running the same business playbook it did to become so dominant in the chip market.",
+                "score": 0.8749346
+              },
+              {
+                "title": "AI Savings Misses ‘Should Be Making Executives Uncomfortable,’ Bain Says - Insurance Journal",
+                "url": "https://www.insurancejournal.com/news/national/2026/06/01/871951.htm",
+                "source": "insurancejournal.com",
+                "summary": "The missed targets “should be making executives uncomfortable,” especially since many of them are approving increased spending for artificial intelligence on the basis of expected savings, the consulting firm said in a report shared exclusively with Bloomberg News. While some companies are funding fresh investment in generative and agentic AI with realized savings, the largest share (44%) cited targeted savings among their top sources of funding for the next wave of outlays, according to the report. “Despite a decade of investments in data modernization running well into hundreds of billions of dollars globally, the No. 1 reason AI programs underperform is that companies cannot reliably get access to their own data,” Bain said. Its prescription: Instead of waiting to structure all of their data to make it ingestible by AI, companies should start with what’s available to feed into the models — and then use AI to help sort out how to structure the rest.",
+                "score": 0.22715242
+              },
+              {
+                "title": "New Report: The AI Rebuild of Travel - Skift",
+                "url": "https://skift.com/insights/the-ai-rebuild-of-travel/",
+                "source": "skift.com",
+                "summary": "# New Report: The AI Rebuild of Travel. Travel technology is being rebuilt in real time as AI begins to shape how trips are discovered, booked, and managed. And systems built for websites and manual workflows are struggling to keep pace with a more connected, autonomous future. What once operated as a predictable digital journey is becoming an AI-mediated ecosystem powered by real-time data, interoperability, and increasingly intelligent systems. Skift Studio spoke with 10 senior technology, product, and digital leaders across airlines, hospitality companies, travel platforms, and technology providers to understand how the industry is preparing. One thing is clear: the next era of travel will be defined by infrastructure as much as interface. **Download the report to learn:**. * How AI assistants and agentic experiences are reshaping travel discovery and booking. * Why trust, governance, and identity are becoming central to AI-powered travel. * How airlines, hotels, and platforms are preparing for a more autonomous future.",
+                "score": 0.20429464
+              }
+            ]
+          }
+        },
+        {
+          "tool": "lookup",
+          "args": {
+            "query": "startup",
+            "topic": "news",
+            "timeframe": "day",
+            "max_results": 5
+          },
+          "result": {
+            "tool": "web_search",
+            "query": "startup",
+            "topic": "news",
+            "timeframe": "day",
+            "items": [
+              {
+                "title": "Sam Altman is quietly backing a stealth startup that's building software for robots and cars - Business Insider",
+                "url": "https://www.businessinsider.com/sam-altman-startup-alfred-building-software-for-robots-and-cars-2026-6",
+                "source": "businessinsider.com",
+                "summary": "# Sam Altman is quietly backing a stealth startup that's building software for robots and cars. OpenAI CEO Sam Altman is backing a stealth physical AI startup run by former Tesla and Meta employees, according to internal documents reviewed by Business Insider. The startup is aiming to raise at a $40 million valuation, co-founder Ankit Ukil told Business Insider. Alfred is emerging as investors pour money into physical AI, a category built around bringing AI to machines that move through the real world — like robots. The rest of Alfred's team includes designers and engineers from Tesla, Ford, and Honda, according to the documents. Ukit told Business Insider that Alfred's flagship platform is under development, and that the startup is in \"active conversations\" with unspecified automakers, defense, and robotics companies. Look out for an alert in your inbox the next time publishes a story! Look out for an alert in your inbox the next time a new story is published!",
+                "score": 0.21428047
+              },
+              {
+                "title": "Motorola Solutions acquires Israeli drone defense startup D-Fend for $1.5 billion - CTech",
+                "url": "https://www.calcalistech.com/ctechnews/article/y2wnwz0ak",
+                "source": "calcalistech.com",
+                "summary": "# Motorola Solutions acquires Israeli drone defense startup D-Fend for $1.5 billion. Israeli defense technology startup D-Fend has been acquired for $1.5 billion by the U.S. company Motorola Solutions. D-Fend operates in the rapidly growing counter-drone sector, specifically focusing on neutralizing hostile drones, a capability that has become increasingly relevant in Israel and globally. Vertex’s 17% stake in the company is worth approximately $255 million in the deal, representing a substantial return on its initial $6 million investment made in the company’s first funding round at a relatively low valuation. The company maintains a development center in Israel focused on critical communications, video, and RF solutions, and continues to work closely with Israeli defense and security agencies. While Israel itself continues to struggle with countering certain drone threats, it has become a major exporter of technologies and companies in this field. Against this backdrop, Israeli drone startup XTEND is preparing for a Wall Street listing via a merger with a SPAC at a valuation of approximately $1.5 billion.",
+                "score": 0.19896571
+              },
+              {
+                "title": "Motorola Solutions acquires Israeli drone defense startup D-Fend for $1.5 billion - ynetnews",
+                "url": "https://www.ynetnews.com/business/article/s16kxosxzx",
+                "source": "ynetnews.com",
+                "summary": "# Motorola Solutions acquires Israeli drone defense startup D-Fend for $1.5 billion. ## Israeli counter-drone startup’s RF-based technology lets security agencies seize and land hostile drones, delivering a major payday for founders and investors as global demand for drone defense surges. Motorola Solutions has acquired Israeli defense-tech startup D-Fend Solutions for $1.5 billion, marking a major exit in the fast-growing drone defense sector, ynet's sister publication Calcalist reported on Monday. D-Fend develops counter-drone technology, focusing on systems that can take control of hostile drones using RF (radio frequency) signals without the need for kinetic interception. Vertex, D-Fend’s first investor and now its largest shareholder, holds 17% of the company, a stake worth $255 million in the deal. Claridge Israel, which led D-Fend’s second funding round in 2019, is also a shareholder. Israeli drone startup XTEND is expected to go public on Wall Street through a merger with a publicly traded shell company at a $1.5 billion valuation.",
+                "score": 0.18572591
+              },
+              {
+                "title": "Стартуп Баттлефиелд Топ 20 рўйхатига қандай кириш мумкин - Zamin.uz",
+                "url": "https://zamin.uz/en/technology/204664-how-to-get-into-the-startup-battlefield-top-20.html",
+                "source": "zamin.uz",
+                "summary": "# How to get into the Startup Battlefield Top 20. Every startup founder dreams of taking the stage at TechCrunch Disrupt, delivering a six-minute pitch before Silicon Valley’s most influential investors, and competing for a $100,000 prize and the Disrupt Cup. The first step toward this success begins with an application. The deadline for this year's cohort has been extended to June 8, so those wishing to submit their project still have a chance. The Startup Battlefield Top 20 list is formed from the best of the Startup Battlefield 200. This is the first impression on judges and demonstrates the company's readiness for the Disrupt stage. It is recommended to demonstrate the product in action in the video, showing confidence on camera rather than relying solely on numbers. Five of the Top 20 will advance to the final round, and the winner will receive a $100,000 non-equity prize. News » Technology » How to get into the Startup Battlefield Top 20.",
+                "score": 0.1711723
+              },
+              {
+                "title": "Мач Индустриес мудофаа стартапи бир йилда ўз қийматини 4 бараварга оширди - Zamin.uz",
+                "url": "https://zamin.uz/en/technology/204655-defense-startup-mach-industries-quadruples-its-valuation-in-one-year.html",
+                "source": "zamin.uz",
+                "summary": "# Defense startup Mach Industries quadruples its valuation in one year. Mach Industries, a defense technology startup founded by 22-year-old Ethan Thornton, has raised $300 million in a Series C funding round. This is nearly four times higher than last year's figure—in June 2025, the company was valued at $470 million. According to Mach Industries founder Ethan Thornton, developing autonomous weapons systems requires significant capital, which is why the company initially planned to raise $200 million, but due to high investor interest, this amount was increased to $300 million. Founded in 2023, Mach Industries is currently working on five autonomous vehicles: Viper (a VTOL jet aircraft), Glide (a high-altitude glider), Stratos (an aerial surveillance platform), Dart (a low-cost anti-drone interceptor), and Pike (a long-range munition launcher). Furthermore, the startup recently signed a new contract with the US Department of Defense (Pentagon). News » Technology » Defense startup Mach Industries quadruples its valuation in one year.",
+                "score": 0.16885726
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "G07_multiturn_switch_source",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "skill": "multiturn_switch_source",
+        "difficulty": "hard",
+        "what_it_tests": "3 turns: chuyển từ Twitter sang web, giữ chủ đề OpenAI"
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Tìm tweet về OpenAI"
+        },
+        {
+          "role": "user",
+          "content": "Thôi bỏ Twitter, tìm trên web đi"
+        },
+        {
+          "role": "user",
+          "content": "Vẫn chủ đề OpenAI, tìm tin tức"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "OpenAI",
+              "topic": "news"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "OpenAI",
+              "topic": "news"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_tool",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "lookup",
+          "args": {
+            "query": "OpenAI",
+            "topic": "news"
+          },
+          "result": {
+            "tool": "web_search",
+            "query": "OpenAI",
+            "topic": "news",
+            "timeframe": "week",
+            "items": [
+              {
+                "title": "OpenAI offers rival AI to UK banks blocked from Claude Mythos - BBC",
+                "url": "https://www.bbc.com/news/articles/cm2p3j6lvn7o",
+                "source": "bbc.com",
+                "summary": "OpenAI has offered nine major UK banks access to its cyber security AI tool GPT-5.5 Cyber, as its fierce rival Anthropic has blocked them in previews of its version, Claude Mythos. Both tools are designed to find hidden security weaknesses in digital systems and can outperform humans at some hacking and cyber-security tasks. Some finance ministers, central bankers and financiers have since expressed serious concerns about it, fearing the model could undermine the security of all financial systems. The AI Security Institute, which has tested both Anthropic's Mythos and OpenAI's GPT-5.5 Cyber, said in its report that they reached \"a similar level of performance\" in the tasks it set them. The UK banks which will now gain access to OpenAI's GPT 5.5 Cyber include Lloyds Banking Group, HSBC and Nationwide. OpenAI has been more generous with access to Cyber 5.5, opening it up in the EU and also to banks in Japan and Canada, among others.",
+                "score": 0.9931496
+              },
+              {
+                "title": "OpenAI Launches Rosalind Biodefense, Offers Free AI Model to Governments for Pandemic Preparedness - MLQ.ai",
+                "url": "https://mlq.ai/news/openai-launches-rosalind-biodefense-offers-free-ai-model-to-governments-for-pandemic-preparedness/",
+                "source": "mlq.ai",
+                "summary": "# OpenAI Launches Rosalind Biodefense, Offers Free AI Model to Governments for Pandemic Preparedness. * OpenAI launched Rosalind Biodefense, a two-track program giving vetted developers and U.S. government agencies free access to GPT-Rosalind for pandemic preparedness and biosecurity work [1]. * GPT-Rosalind outperforms GPT-5, GPT-5.2, and GPT-5.4 on internal benchmarks in chemistry, biochemistry, and experiment design [2]. OpenAI on May 29 launched Rosalind Biodefense, a program that provides free access to its specialized life sciences AI model, GPT-Rosalind, for government agencies, academic institutions, and nonprofit developers working on pandemic preparedness and biodefense [1]. The program operates on two tracks: a developer track sponsoring vetted teams building epidemiological models, early-detection tools, and screening systems, and a government track extending access to select U.S. federal agencies and allied partners for outbreak-response planning, diagnostics, and medical countermeasure development [3]. The Rosalind Biodefense program expands GPT-Rosalind's use from general life-science research into national security and public health applications, marking the first time OpenAI has offered a specialized model free of charge to government partners at this scale [3].",
+                "score": 0.9916196
+              },
+              {
+                "title": "Exclusive: OpenAI launches biodefense program - Axios",
+                "url": "https://www.axios.com/2026/05/29/openai-biodefense-program",
+                "source": "axios.com",
+                "summary": "# Exclusive: OpenAI launches biodefense program. OpenAI is launching a tool to help develop new biodefense and pandemic preparedness capabilities, according to an announcement shared first with Axios. **Driving the news:** OpenAI's new Rosalind Biodefense Program will offer its GPT-Rosalind model for life sciences research to \"trusted developers\" operationalizing biodefense tools. * The company will sponsor access to the tool and provide launch support for epidemiological modeling, early detection, screening, preparedness, non-pharmaceutical interventions and other public-health work. * OpenAI is supporting organizations that it says span the life cycle of biological threats \"from prevention and early detection to societal resilience and medical countermeasure development.\". **What's next:** OpenAI said it briefed the White House and several federal agencies on its approach, and is in the process of involving public-health-focused federal agencies. * The company is also expanding access to GPT-Rosalind for select U.S. government and allied partners to support public health and biodefense missions.",
+                "score": 0.98951083
+              },
+              {
+                "title": "OpenAI and Sam Altman are being sued by the Florida Attorney General for 'releasing a dangerous ChatGPT.' - GIGAZINE",
+                "url": "https://gigazine.net/gsc_news/en/20260602-florida-sues-openai-sam-altman",
+                "source": "gigazine.net",
+                "summary": "# OpenAI and Sam Altman are being sued by the Florida Attorney General for 'releasing a dangerous ChatGPT.'. James Ousmayer, Attorney General of Florida, has filed a lawsuit against OpenAI and its CEO, Sam Altman, alleging deceptive practices and damages. **Attorney General James Uthmeier Files First-in-the-Nation State-Led Lawsuit Against OpenAI, CEO Sam Altman for Deceptive Practices and Harms to Floridians | My Florida Legal**. **OpenAI Sued by Florida's Attorney General Over AI Harms - WSJ**. On June 1, 2026, local time, Attorney General James Usmayer filed a lawsuit against OpenAI and CEO Sam Altman, alleging that the company deliberately released ChatGPT to the public, including children, while concealing significant risks, suppressing internal safety warnings, and deceiving Florida residents about the true nature and dangers of the product. Attorney General Ousmayer explained, 'Today we announced the first state-led lawsuit in the nation against OpenAI and its CEO, Sam Altman. > Today, we announced the first-in-the-nation state-led lawsuit against OpenAI and its CEO, Sam Altman.",
+                "score": 0.9849274
+              },
+              {
+                "title": "OpenAI Model Disproves Erdős Planar Unit Distance Conjecture - Let's Data Science",
+                "url": "https://letsdatascience.com/news/openai-model-disproves-erds-planar-unit-distance-conjecture-7eb49caa",
+                "source": "letsdatascience.com",
+                "summary": "In a May 20 blog post, **OpenAI** announced that an internal general-purpose reasoning model produced a proof that disproves the **planar unit distance problem** conjectured by **Paul Erdős** in 1946, presenting an infinite family of point arrangements that give a polynomial improvement over prior grid constructions (OpenAI blog). OpenAI wrote that the proof was checked by a group of external mathematicians and released a companion paper with background and details (OpenAI blog; Scientific American). Prominent mathematicians quoted in coverage described the result as notable: **Daniel Litt** called it \"the first result produced autonomously by an AI that I find interesting in itself\" (ScienceAlert; Scientific American), and **Timothy Gowers** said no prior AI-generated proof had come close (Scientific American). **OpenAI** published a May 20 blog post announcing that an internal general-purpose reasoning model produced a proof that disproves the **planar unit distance problem**, a conjecture posed by **Paul Erdos** in **1946** (OpenAI blog).",
+                "score": 0.9787127
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "G08_multiturn_clarify_then_parallel",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "skill": "multiturn_clarify_parallel",
+        "difficulty": "hard",
+        "what_it_tests": "3 turns: user bổ sung muốn cả 2 nguồn → gọi lookup + social_search"
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Tìm tin về AI"
+        },
+        {
+          "role": "user",
+          "content": "Cả trên web lẫn Twitter nhé"
+        },
+        {
+          "role": "user",
+          "content": "Tìm cả hai nguồn, tin hôm nay"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "AI",
+              "topic": "news",
+              "timeframe": "day"
+            }
+          },
+          {
+            "name": "social_search",
+            "args": {
+              "query": "AI"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "AI",
+              "topic": "news",
+              "timeframe": "day",
+              "max_results": 5
+            }
+          },
+          {
+            "name": "social_search",
+            "args": {
+              "query": "AI",
+              "search_type": "Latest",
+              "limit": 5
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_tool",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "lookup",
+          "args": {
+            "query": "AI",
+            "topic": "news",
+            "timeframe": "day",
+            "max_results": 5
+          },
+          "result": {
+            "tool": "web_search",
+            "query": "AI",
+            "topic": "news",
+            "timeframe": "day",
+            "items": [
+              {
+                "title": "AI expected to drive £18bn of UK digital ad spend by 2030 - Marketing Week",
+                "url": "https://www.marketingweek.com/iab-uk-ai-ad-spend/",
+                "source": "marketingweek.com",
+                "summary": "# AI expected to drive £18bn of UK digital ad spend by 2030. IAB UK forecasts AI will drive one-third of UK digital ad spend by 2030 as advertisers adapt to changes in search, content and media buying. One-third (32%) of UK digital ad spend, equivalent to around £18bn, will be AI-driven by 2030, according to new forecasts from IAB UK. According to ‘The State of AI in Advertising: Charting the Shift from Automation to Autonomy, ‘ AI is expected to influence ad spend across four key areas– content creation, zero-click search, agentic trading and agentic commerce. To estimate the likely scale of change, IAB UK developed a series of ‘AI overlays’ that estimate the proportion of media spend by channel that is ‘AI-driven’, defined as a media buying and delivery decision made by an AI-powered algorithm. IAB UK forecasts most of the growth will come from the adoption of AI buying tools in search, such as Google’s AI Max and PMax; social, including Meta’s Advantage+; and display advertising through agentic programmatic buying.",
+                "score": 0.80069196
+              },
+              {
+                "title": "40% of executives thought AI could save up to 20%. It didn’t deliver. - PitchBook",
+                "url": "https://pitchbook.com/news/articles/40-of-executives-thought-ai-could-save-up-to-20-it-didnt-deliver",
+                "source": "pitchbook.com",
+                "summary": "## The gap between AI spending and productivity gains “should be making executives uncomfortable,” a Bain report found. Corporates are beefing up their AI budgets but seeing lackluster productivity gains, according to the latest Bain & Company report. Bain’s Automation and AI Pathfinder Survey 2026, which had 951 respondents, found that 40% of the companies that tracked their spending recorded cost savings of less than 10% from their AI initiatives. Still, 90% of those surveyed whose AI investments underdelivered plan to increase their AI budgets next year. As compute and usage costs have risen dramatically, executives and shareholders are taking a closer look at the returns that those investments have brought so far. A PitchBook analysis of 186 AI-related questions on B2C earnings calls found that 90% were probing and investigative in tone, and that ROI and financial returns have overtaken product roadmaps as the dominant focus. Employees’ use of AI tools can range from coding assistants to AI-generated research to organizing unstructured databases.",
+                "score": 0.26990628
+              },
+              {
+                "title": "AI & Tech Brief: Exclusive | AI ad campaigns slam Trahan - The Washington Post",
+                "url": "https://www.washingtonpost.com/wp-intelligence/ai-tech-brief/2026/06/01/ai-tech-brief-exclusive-ai-ad-campaigns-slam-trahan/",
+                "source": "washingtonpost.com",
+                "summary": "AI & Tech Brief from WP Intelligence. # AI & Tech Brief: Exclusive | AI ad campaigns slam Trahan. Plus, Anthropic files for a blockbuster initial public offering. Make us preferred on Google. Sign up here to get this newsletter in your inbox. * **Exclusive:** AI safety group Americans for Responsible Innovation rolls out a six-figure ad campaign this week attacking Rep. Lori Trahan (D-Massachusetts), arguing that she’s “taking the side” of AI oligarchs in her bipartisan legislative efforts. * The AI safety community doesn’t want to hand power of AI regulation to President Donald Trump’s administration now that states are passing more rigorous AI laws — and the California and New York attorneys general are challenging big AI companies. * Nvidia is rolling out a new “world model” simulator for robots and a new design platform for robot developers. In doing so, the company is running the same business playbook it did to become so dominant in the chip market.",
+                "score": 0.8749346
+              },
+              {
+                "title": "AI Savings Misses ‘Should Be Making Executives Uncomfortable,’ Bain Says - Insurance Journal",
+                "url": "https://www.insurancejournal.com/news/national/2026/06/01/871951.htm",
+                "source": "insurancejournal.com",
+                "summary": "The missed targets “should be making executives uncomfortable,” especially since many of them are approving increased spending for artificial intelligence on the basis of expected savings, the consulting firm said in a report shared exclusively with Bloomberg News. While some companies are funding fresh investment in generative and agentic AI with realized savings, the largest share (44%) cited targeted savings among their top sources of funding for the next wave of outlays, according to the report. “Despite a decade of investments in data modernization running well into hundreds of billions of dollars globally, the No. 1 reason AI programs underperform is that companies cannot reliably get access to their own data,” Bain said. Its prescription: Instead of waiting to structure all of their data to make it ingestible by AI, companies should start with what’s available to feed into the models — and then use AI to help sort out how to structure the rest.",
+                "score": 0.22715242
+              },
+              {
+                "title": "New Report: The AI Rebuild of Travel - Skift",
+                "url": "https://skift.com/insights/the-ai-rebuild-of-travel/",
+                "source": "skift.com",
+                "summary": "# New Report: The AI Rebuild of Travel. Travel technology is being rebuilt in real time as AI begins to shape how trips are discovered, booked, and managed. And systems built for websites and manual workflows are struggling to keep pace with a more connected, autonomous future. What once operated as a predictable digital journey is becoming an AI-mediated ecosystem powered by real-time data, interoperability, and increasingly intelligent systems. Skift Studio spoke with 10 senior technology, product, and digital leaders across airlines, hospitality companies, travel platforms, and technology providers to understand how the industry is preparing. One thing is clear: the next era of travel will be defined by infrastructure as much as interface. **Download the report to learn:**. * How AI assistants and agentic experiences are reshaping travel discovery and booking. * Why trust, governance, and identity are becoming central to AI-powered travel. * How airlines, hotels, and platforms are preparing for a more autonomous future.",
+                "score": 0.20429464
+              }
+            ]
+          }
+        },
+        {
+          "tool": "social_search",
+          "args": {
+            "query": "AI",
+            "search_type": "Latest",
+            "limit": 5
+          },
+          "result": {
+            "tool": "search_tweets",
+            "query": "AI",
+            "search_type": "Latest",
+            "items": [
+              {
+                "title": "@CrODSQ48o72ONUY 刚才问了一下我儿子：他们几家把技术整合了一下，给内存和显存2和1，然后cpu和gpu高度集成。带宽大内存大，可以跑本地AI，有点鸡肋",
+                "summary": "@CrODSQ48o72ONUY 刚才问了一下我儿子：他们几家把技术整合了一下，给内存和显存2和1，然后cpu和gpu高度集成。带宽大内存大，可以跑本地AI，有点鸡肋",
+                "url": "https://x.com/hiroe_yoshida/status/2061737486955827584",
+                "source": "@hiroe_yoshida",
+                "date": "Tue Jun 02 09:11:36 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": null
+                }
+              },
+              {
+                "title": "@Cartoonhari @MEXC_BD @MdSabbir739892 Fast, secure, low-cost lending with high scalability, enabling seamless borrowing ",
+                "summary": "@Cartoonhari @MEXC_BD @MdSabbir739892 Fast, secure, low-cost lending with high scalability, enabling seamless borrowing and lending for both humans and AI agents. 💜",
+                "url": "https://x.com/sadikAhmed17046/status/2061737474062487875",
+                "source": "@sadikAhmed17046",
+                "date": "Tue Jun 02 09:11:33 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": null
+                }
+              },
+              {
+                "title": "Alphabet $GOOGL Stock drops 2% after announcing an $80 billion equity raise — including a $10B Berkshire $BRK.B private ",
+                "summary": "Alphabet $GOOGL Stock drops 2% after announcing an $80 billion equity raise — including a $10B Berkshire $BRK.B private placement — to fund its AI infrastructure push 🤖\n\nhttps://t.co/bEhv2k14UH",
+                "url": "https://x.com/realcoincentral/status/2061737470887158075",
+                "source": "@realcoincentral",
+                "date": "Tue Jun 02 09:11:32 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": null
+                }
+              },
+              {
+                "title": "Why Great Content No Longer Works: MIT Research Shows The Shift Reshaping SEO Strategy via @sejournal, @gregjarboe https",
+                "summary": "Why Great Content No Longer Works: MIT Research Shows The Shift Reshaping SEO Strategy via @sejournal, @gregjarboe https://t.co/BCqC0rMLcq \n\"Influence is the new traffic.\" Rand Fishkin's argument and MIT's AI Labor Exposure Map landed in the same week and pointed at the same pr…",
+                "url": "https://x.com/pistakkiomktg/status/2061737469993742740",
+                "source": "@pistakkiomktg",
+                "date": "Tue Jun 02 09:11:32 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": null
+                }
+              },
+              {
+                "title": "@eternelleEm Ravi que ça en ai fait au moins rire une 😭",
+                "summary": "@eternelleEm Ravi que ça en ai fait au moins rire une 😭",
+                "url": "https://x.com/hottibo/status/2061737467732980159",
+                "source": "@hottibo",
+                "date": "Tue Jun 02 09:11:32 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": null
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "G09_multiturn_correction_limit",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "skill": "multiturn_correction_limit",
+        "difficulty": "hard",
+        "what_it_tests": "3 turns: sửa limit 10→3, giữ query AI"
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Tìm 10 tweet về AI"
+        },
+        {
+          "role": "user",
+          "content": "Nhiều quá, cho mình 3 thôi"
+        },
+        {
+          "role": "user",
+          "content": "Vẫn tìm về AI"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "social_search",
+            "args": {
+              "query": "AI",
+              "limit": 3
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "social_search",
+            "args": {
+              "query": "AI",
+              "search_type": "Latest",
+              "limit": 3
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_arg_value",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "social_search",
+          "args": {
+            "query": "AI",
+            "search_type": "Latest",
+            "limit": 3
+          },
+          "result": {
+            "tool": "search_tweets",
+            "query": "AI",
+            "search_type": "Latest",
+            "items": [
+              {
+                "title": "@AgbaBoiz Your Ai no sabi edit",
+                "summary": "@AgbaBoiz Your Ai no sabi edit",
+                "url": "https://x.com/HarperMate64838/status/2061737517234209192",
+                "source": "@HarperMate64838",
+                "date": "Tue Jun 02 09:11:43 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": null
+                }
+              },
+              {
+                "title": "@stanislas89766 @GrablyR J ai vérifié et il est aussi Illuminati, il fait office d’antenne 5G depuis sa vaccination Covi",
+                "summary": "@stanislas89766 @GrablyR J ai vérifié et il est aussi Illuminati, il fait office d’antenne 5G depuis sa vaccination Covid, pour la FBI.",
+                "url": "https://x.com/pain_total/status/2061737516495970723",
+                "source": "@pain_total",
+                "date": "Tue Jun 02 09:11:43 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": null
+                }
+              },
+              {
+                "title": "@Jaspeeroo People are fading a 30-year iconic brand narrative at 8k MC.",
+                "summary": "@Jaspeeroo People are fading a 30-year iconic brand narrative at 8k MC.\n\nMeanwhile random AI coins launch at 5m+.\n\nI know where my risk/reward looks better.\n\n$TAMAGOTCHI\n\n@TamagotchiCase https://t.co/121vrsxHTu",
+                "url": "https://x.com/justin_onchain/status/2061737512200990874",
+                "source": "@justin_onchain",
+                "date": "Tue Jun 02 09:11:42 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": null
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "G10_multiturn_fetch_then_summarize",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "skill": "multiturn_fetch_summarize",
+        "difficulty": "hard",
+        "what_it_tests": "3 turns: đọc URL → tóm tắt → rút gọn 3 điểm. Tests chaining fetch + summarize"
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Đọc bài này giúp mình: https://openai.com/research"
+        },
+        {
+          "role": "user",
+          "content": "Tóm tắt nội dung chính"
+        },
+        {
+          "role": "user",
+          "content": "Rút gọn còn 3 điểm chính thôi"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "fetch",
+            "args": {
+              "url": "https://openai.com/research"
+            }
+          },
+          {
+            "name": "summarize",
+            "args": {
+              "max_points": 3
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": false,
+        "routing_correct": false,
+        "args_correct": false,
+        "actual_tool_calls": [
+          {
+            "name": "fetch",
+            "args": {
+              "url": "https://openai.com/research"
+            }
+          }
+        ],
+        "actual_text": "Mình cần đọc lại bài viết để có thể tóm tắt lại cho bạn. Để mình fetch lại nội dung từ URL nhé.",
+        "case_failure_type": "wrong_tool",
+        "observed_mismatch": "missing_tool_call",
+        "failure_type": "wrong_tool",
+        "failures": [
+          "missing tool call summarize"
+        ]
+      },
+      "tool_results": [
+        {
+          "tool": "fetch",
+          "args": {
+            "url": "https://openai.com/research"
+          },
+          "result": {
+            "tool": "read_url",
+            "url": "https://openai.com/research",
+            "items": [
+              {
+                "title": "Research | OpenAI",
+                "url": "https://openai.com/research",
+                "source": "openai.com",
+                "summary": "Research \\| OpenAI\n\nResearch\n\n# Pioneering research on the path to AGI\n\nWe believe our research will eventually lead to artificial general intelligence, a system that can solve human-level problems. Our mission is to ensure that AGI benefits all of humanity.\n\n[View research index](https://openai.com/research/index/) [Learn about safety](https://openai.com/safety/)\n\n![[2.0] Research > Hero > Media Item](https://downloads.ctfassets.net/kftzwdyauwt9/4FnPiaiJdmc3R04H7kGR4N/8b115455fddf2921431f454f65b6ee22/Research_Hero.png?w=3840&q=90&fm=webp)\n\nFocus areas\n\n### We use Deep Learning to leverage large amounts of data and advanced reasoning to train AI systems for task completion.\n\n### GPT\n\nOpenAI’s GPT series models are fast, versatile, and cost-efficient AI systems designed to understand context, generate content, and reason across text, images, and more.\n\n![Hero Art Card SEO 1x1](https://images.ctfassets.net/kftzwdyauwt9/cut4wyUCuBENXfd5CSI7Z/d934ffb49d8b39abea0bc33bb1a5b916/Hero_Art_Card_SEO_1x1.jpg?w=3840&q=90&fm=webp)\n\n[A new class of intelligence for real work\\\\\n\\\\\nReleaseApr 23, 202612 min read](https://openai.com/index/introducing-gpt-5-5/)\n\n![5.4 Thinking Art Card](https://images.ctfassets.net/kftzwdyauwt9/5HSBM48XFBkni6rNv5CAbR/46fe1d133c1440563245262a5fa59c79/5.4_Thinking_Art_Card.png?w=3840&q=90&fm=webp)\n\n[Our most capable and efficient frontier model for professional work\\\\\n\\\\\nReleaseMar 5, 202616 min read](https://openai.com/index/introducing-gpt-5-4/)\n\n![5.3 Instant Art Card](https://images.ctfassets.net/kftzwdyauwt9/72xhlkMHldxPfwGsZttoiI/3ada2b7e0cdb129d0779fbc8b700a7af/5.3_Instant_Art_Card__1_.png?w=3840&q=90&fm=webp)\n\n[Smoother, more useful everyday conversations\\\\\n\\\\\nReleaseMar 3, 20265 min read](https://openai.com/index/gpt-5-3-instant/)\n\n### o series\n\nOpenAI’s o series models are advanced reasoning AI systems that use chain-of-thought processes to solve complex STEM problems through logical, step-by-step analysis.\n\nYour browser does not support the video tag.\n\n[Our smartest and most capable models to date with full tool access\\\\\n\\\\\nOpenAI o3 and o4-miniApr 16, 202511 min read](https://openai.com/index/introducing-o3-and-o4-mini/)\n\n![o3-mini > cover image](https://images.ctfassets.net/kftzwdyauwt9/BQXodBZ63FtQq6CGcPQQh/955ea49d3cf09e7ad33129d8a81b4087/o3-mini_1.1.png?w=3840&q=90&fm=webp)\n\n[Pushing the frontier of cost-effective reasoning\\\\\n\\\\\nOpenAI o3-miniJan 31, 20256 min read](https://openai.com/index/openai-o3-mini/)\n\n![OpenAI o1](https://images.ctfassets.net/kftzwdyauwt9/6ERYwPGeSFjSDRzD9ZeSZM/8fc12647977085317692108a4116f2e2/o1_1.1.png?w=3840&q=90&fm=webp)\n\n[Learning to reason with LLMs\\\\\n\\\\\nOpenAI o1Sep 12, 20249 min read](https://openai.com/index/learning-to-reason-with-llms/)\n\n### Visual\n\nOur research on generative modeling for images has led to representation models like CLIP, which makes a map between text and images that an AI can read, and DALL-E, a tool for creating vivid images from text descriptions.\n\n![Images 2.0 blog art card](https://images.ctfassets.net/kftzwdyauwt9/7fPF7LU0YzPr5PrlNT6lo3/823a11178d4aac15d4f4260b9fcc490d/Blog_art_card.png?w=3840&q=90&fm=webp)\n\n[A state-of-the-art model that makes precise, immediately usable visuals\\\\\n\\\\\nChatGPT Images 2.0Apr 21, 202611 min read](https://openai.com/index/introducing-chatgpt-images-2-0/)\n\n![Sora 2 research blog cover art 16 x 9](https://images.ctfassets.net/kftzwdyauwt9/1Q8NDmnyavsoPAKDlWpW18/a1f595376097668d1772c9cac40fc8ee/16_x_9____1_.png?w=3840&q=90&fm=webp)\n\n[Physically accurate, realistic, and controllable with synchronized dialogue and sound effects\\\\\n\\\\\nSora 2Sep 30, 20258 min read](https://openai.com/index/sora-2/)\n\nYour browser does not support the video tag.\n\n[A natively multimodal model capable of precise, accurate, photorealistic outputs\\\\\n\\\\\nImage GenerationMar 25, 20256 min read](https://openai.com/index/introducing-4o-image-generation/)\n\n### Audio\n\nOur research on applying AI to audio processing and audio generation has led to d"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

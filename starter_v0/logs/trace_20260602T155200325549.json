@@ -1,0 +1,198 @@
+{
+  "timestamp": "2026-06-02T15:52:00",
+  "user_query": "Mọi người nói gì về GPT-5 trên Twitter?",
+  "model_response": "**Mọi người nói gì về GPT-5 trên Twitter?**\n\nKết quả tìm kiếm trên Twitter cho thấy phần lớn các tweet đề cập đến GPT-5 gần đây là các quảng cáo chia sẻ tài khoản ChatGPT Plus, không có nhiều thảo luận chuyên sâu. Tuy nhiên, tin tức mới nhất từ web cho thấy có nhiều diễn biến quan trọng xoay quanh gia đình GPT-5:\n\n---\n\n**📰 Tin tức nổi bật về GPT-5 (tháng 5/2026):**\n\n1. **OpenAI ra mắt GPT-5.5 Instant** – Model mới thay thế GPT-5.3 Instant làm mặc định cho ChatGPT. Có khả năng cá nhân hóa tốt hơn, trả lời ngắn gọn hơn, bớt \"emoji thừa\", và truy cập được lịch sử trò chuyện, file, Gmail. ([TechCrunch](https://techcrunch.com/2026/05/05/openai-releases-gpt-5-5-instant-a-new-default-model-for-chatgpt/))\n\n2. **GPT-5.5-Cyber cho an ninh mạng** – Phiên bản GPT-5.5 dành riêng cho các đội ngũ an ninh mạng được quản lý, có khả năng tìm và khai thác lỗ hổng phần mềm ngang ngửa Anthropic Mythos. ([Axios](https://www.axios.com/2026/05/07/openai-gpt-55-cybersecurity-model))\n\n3. **Tính năng giọng nói mới** – GPT-Realtime-2 với khả năng mô phỏng giọng nói thực tế, sở hữu khả năng suy luận mức GPT-5. ([Zamin.uz](https://zamin.uz/en/technology/199713-openai-introduces-new-voice-ai-features-for-openai-api.html))\n\n---\n\n**💡 Tổng kết:** GPT-5 đã phát triển thành một \"gia đình\" model với nhiều biến thể (5.3, 5.5 Instant, 5.5-Cyber), tập trung vào cá nhân hóa, bảo mật và trải nghiệm người dùng tốt hơn.",
+  "total_rounds": 4,
+  "total_tool_calls": 3,
+  "steps": [
+    {
+      "step": 1,
+      "action": "tool_call",
+      "tool": "social_search",
+      "args": {
+        "query": "GPT-5",
+        "search_type": "Latest",
+        "limit": 5
+      },
+      "result_preview": "Found 5 items: The avatar landing page I just shipped:",
+      "result_full": {
+        "tool": "search_tweets",
+        "query": "GPT-5",
+        "search_type": "Latest",
+        "items": [
+          {
+            "title": "The avatar landing page I just shipped:",
+            "summary": "The avatar landing page I just shipped:\n\nhttps://t.co/qkbsTtx6wi\n\nHeyGen / Synthesia alternative for $11/mo (vs $22-29 for them alone). Comes bundled with GPT-5, Claude, DALL·E and Sora in the same subscription.\n\nTried it? Would love feedback - what is missing, what feels off.",
+            "url": "https://x.com/tulexaicom/status/2061730717017448520",
+            "source": "@tulexaicom",
+            "date": "Tue Jun 02 08:44:42 +0000 2026",
+            "metrics": {
+              "favorites": 0,
+              "retweets": 0,
+              "views": "48"
+            }
+          },
+          {
+            "title": "@CliffMaffe7530 🏝️ CHAT GPT PLUS  ",
+            "summary": "@CliffMaffe7530 🏝️ CHAT GPT PLUS  \n\n    30 DAY  หาร 4  120 Bath.\n    30 DAY หาร 5 100 Bath \n\nสั่งซื้อแอดไลน์ : @961vnegl\n\n☃️ รับเคลม ดูแลตลอดการใช้งาน\n\n#หารแชทgpt #หารchatgpt #หารแชทจีพีที #chatgptplus 🍀🐸",
+            "url": "https://x.com/BKrabel59745/status/2061730381800644707",
+            "source": "@BKrabel59745",
+            "date": "Tue Jun 02 08:43:22 +0000 2026",
+            "metrics": {
+              "favorites": 0,
+              "retweets": 0,
+              "views": "10"
+            }
+          },
+          {
+            "title": "🏝️ CHAT GPT PLUS  ",
+            "summary": "🏝️ CHAT GPT PLUS  \n\n    30 DAY  หาร 4  120 Bath.\n    30 DAY หาร 5 100 Bath \n\nสั่งซื้อแอดไลน์ : @961vnegl\n\n☃️ รับเคลม ดูแลตลอดการใช้งาน\n\n#หารแชทgpt #หารchatgpt #หารแชทจีพีที #chatgptplus 🍀🐸",
+            "url": "https://x.com/CliffMaffe7530/status/2061730147611676911",
+            "source": "@CliffMaffe7530",
+            "date": "Tue Jun 02 08:42:26 +0000 2026",
+            "metrics": {
+              "favorites": 0,
+              "retweets": 0,
+              "views": "10"
+            }
+          },
+          {
+            "title": "@flawsdome haii ka di aku 4.5k sehari 9k 3 hari, 14k 5 hari ya kakkk jual chat gpt plus akunyaa. murahh sharing 5u yaa l",
+            "summary": "@flawsdome haii ka di aku 4.5k sehari 9k 3 hari, 14k 5 hari ya kakkk jual chat gpt plus akunyaa. murahh sharing 5u yaa less limitt kokkk",
+            "url": "https://x.com/echan_nct/status/2061729775195206026",
+            "source": "@echan_nct",
+            "date": "Tue Jun 02 08:40:58 +0000 2026",
+            "metrics": {
+              "favorites": 0,
+              "retweets": 0,
+              "views": "7"
+            }
+          },
+          {
+            "title": "@shotnoo siniii kakk, testi on acc",
+            "summary": "@shotnoo siniii kakk, testi on acc\n\nCHAT GPT PLUS + \n━ sharing 5u\n1 hari : 9k\n3 hari : 15k\n7 hari : 18k \n1 bln : 35k \n\n━ sharing 8u  \n1 day : 7k\n3 day : 10k\n5 day : 13k\n7 day : 15k\n1 bln : 30k \n\n━ private  \n1 bln : 85k\n💌 https://t.co/escN9P0gUg",
+            "url": "https://x.com/juwiqe/status/2061728863034741216",
+            "source": "@juwiqe",
+            "date": "Tue Jun 02 08:37:20 +0000 2026",
+            "metrics": {
+              "favorites": 0,
+              "retweets": 0,
+              "views": "8"
+            }
+          }
+        ]
+      },
+      "has_error": false
+    },
+    {
+      "step": 2,
+      "action": "tool_call",
+      "tool": "format",
+      "args": {
+        "items": [
+          {
+            "title": "The avatar landing page I just shipped:",
+            "summary": "The avatar landing page I just shipped:\n\nhttps://t.co/qkbsTtx6wi\n\nHeyGen / Synthesia alternative for $11/mo (vs $22-29 for them alone). Comes bundled with GPT-5, Claude, DALL·E and Sora in the same subscription.\n\nTried it? Would love feedback - what is missing, what feels off.",
+            "url": "https://x.com/tulexaicom/status/2061730717017448520",
+            "source": "@tulexaicom",
+            "section": "Twitter"
+          },
+          {
+            "title": "@CliffMaffe7530 🏝️ CHAT GPT PLUS",
+            "summary": "@CliffMaffe7530 🏝️ CHAT GPT PLUS  \n\n    30 DAY  หาร 4  120 Bath.\n    30 DAY หาร 5 100 Bath \n\nสั่งซื้อแอดไลน์ : @961vnegl\n\n☃️ รับเคลม ดูแลตลอดการใช้งาน\n\n#หารแชทgpt #หารchatgpt #หารแชทจีพีที #chatgptplus 🍀🐸",
+            "url": "https://x.com/BKrabel59745/status/2061730381800644707",
+            "source": "@BKrabel59745",
+            "section": "Twitter"
+          },
+          {
+            "title": "🏝️ CHAT GPT PLUS",
+            "summary": "🏝️ CHAT GPT PLUS  \n\n    30 DAY  หาร 4  120 Bath.\n    30 DAY หาร 5 100 Bath \n\nสั่งซื้อแอดไลน์ : @961vnegl\n\n☃️ รับเคลม ดูแลตลอดการใช้งาน\n\n#หารแชทgpt #หารchatgpt #หารแชทจีพีที #chatgptplus 🍀🐸",
+            "url": "https://x.com/CliffMaffe7530/status/2061730147611676911",
+            "source": "@CliffMaffe7530",
+            "section": "Twitter"
+          },
+          {
+            "title": "@flawsdome haii ka di aku 4.5k sehari 9k 3 hari, 14k 5 hari ya kakkk jual chat gpt plus akunyaa. murahh sharing 5u yaa l",
+            "summary": "@flawsdome haii ka di aku 4.5k sehari 9k 3 hari, 14k 5 hari ya kakkk jual chat gpt plus akunyaa. murahh sharing 5u yaa less limitt kokkk",
+            "url": "https://x.com/echan_nct/status/2061729775195206026",
+            "source": "@echan_nct",
+            "section": "Twitter"
+          },
+          {
+            "title": "@shotnoo siniii kakk, testi on acc",
+            "summary": "@shotnoo siniii kakk, testi on acc\n\nCHAT GPT PLUS + \n━ sharing 5u\n1 hari : 9k\n3 hari : 15k\n7 hari : 18k\n1 bln : 35k \n\n━ sharing 8u  \n1 day : 7k\n3 day : 10k\n5 day : 13k\n7 day : 15k\n1 bln : 30k \n\n━ private  \n1 bln : 85k\n💌 https://t.co/escN9P0gUg",
+            "url": "https://x.com/juwiqe/status/2061728863034741216",
+            "source": "@juwiqe",
+            "section": "Twitter"
+          }
+        ],
+        "template": "brief",
+        "headline": "Tweets about GPT-5"
+      },
+      "result_preview": "**Tweets about GPT-5**\n\n- The avatar landing page I just shipped:  https://t.co/qkbsTtx6wi  HeyGen / Synthesia alternative for $11/mo (vs $22-29 for t...",
+      "result_full": {
+        "tool": "render_digest",
+        "template": "brief",
+        "markdown": "**Tweets about GPT-5**\n\n- The avatar landing page I just shipped:  https://t.co/qkbsTtx6wi  HeyGen / Synthesia alternative for $11/mo (vs $22-29 for them alone). Comes bundled with GPT-5, Claude, DALL·E and Sora in the same subscription.  Tried it? Would love feedback - what is missing, what feels off. - [@tulexaicom](https://x.com/tulexaicom/status/2061730717017448520)\n- @CliffMaffe7530 🏝️ CHAT GPT PLUS        30 DAY  หาร 4  120 Bath.     30 DAY หาร 5 100 Bath   สั่งซื้อแอดไลน์ : @961vnegl  ☃️ รับเคลม ดูแลตลอดการใช้งาน  #หารแชทgpt #หารchatgpt #หารแชทจีพีที #chatgptplus 🍀🐸 - [@BKrabel59745](https://x.com/BKrabel59745/status/2061730381800644707)\n- 🏝️ CHAT GPT PLUS        30 DAY  หาร 4  120 Bath.     30 DAY หาร 5 100 Bath   สั่งซื้อแอดไลน์ : @961vnegl  ☃️ รับเคลม ดูแลตลอดการใช้งาน  #หารแชทgpt #หารchatgpt #หารแชทจีพีที #chatgptplus 🍀🐸 - [@CliffMaffe7530](https://x.com/CliffMaffe7530/status/2061730147611676911)\n- @flawsdome haii ka di aku 4.5k sehari 9k 3 hari, 14k 5 hari ya kakkk jual chat gpt plus akunyaa. murahh sharing 5u yaa less limitt kokkk - [@echan_nct](https://x.com/echan_nct/status/2061729775195206026)\n- @shotnoo siniii kakk, testi on acc  CHAT GPT PLUS +  ━ sharing 5u 1 hari : 9k 3 hari : 15k 7 hari : 18k 1 bln : 35k   ━ sharing 8u   1 day : 7k 3 day : 10k 5 day : 13k 7 day : 15k 1 bln : 30k   ━ private   1 bln : 85k 💌 https://t.co/escN9P0gUg - [@juwiqe](https://x.com/juwiqe/status/2061728863034741216)",
+        "item_count": 5
+      },
+      "has_error": false
+    },
+    {
+      "step": 3,
+      "action": "tool_call",
+      "tool": "lookup",
+      "args": {
+        "query": "GPT-5",
+        "topic": "news",
+        "timeframe": "month",
+        "max_results": 5
+      },
+      "result_preview": "Found 5 items: OpenAI releases GPT-5.5 Instant, a new default model for ChatGPT - TechCrunch",
+      "result_full": {
+        "tool": "web_search",
+        "query": "GPT-5",
+        "topic": "news",
+        "timeframe": "month",
+        "items": [
+          {
+            "title": "OpenAI releases GPT-5.5 Instant, a new default model for ChatGPT - TechCrunch",
+            "url": "https://techcrunch.com/2026/05/05/openai-releases-gpt-5-5-instant-a-new-default-model-for-chatgpt/",
+            "source": "techcrunch.com",
+            "summary": "# OpenAI releases GPT-5.5 Instant, a new default model for ChatGPT. On Monday, OpenAI released a new foundation model called GPT-5.5 Instant, which will replace GPT-5.3 Instant as the default ChatGPT model. OpenAI released the latest GPT-5.5 model last month with the company claiming improvements in areas like coding and knowledge work. GPT-5.5 Instant can use its search tool to refer back to past conversations, files, and Gmail to give you more personalized answers. This feature will be available to Plus and Pro users on the web, with plans to roll it out to mobile soon. For developers, the GPT-5.5 model will be available through API as ‘chat-latest,’ with 5.3 available as an option for paid users for only three months. When OpenAI withdrew its GPT-4o model, there was significant backlash from users who related to the model’s “personality.” GPT-4o affirmed users’ choices frequently and that made them feel a connection to that particular model.",
+            "score": 0.9987356
+          },
+          {
+            "title": "OpenAI API учун янги овозли интеллект функцияларини тақдим этди - Zamin.uz",
+            "url": "https://zamin.uz/en/technology/199713-openai-introduces-new-voice-ai-features-for-openai-api.html",
+            "source": "zamin.uz",
+            "summary": "# OpenAI introduces new voice AI features for OpenAI API. OpenAI has launched new voice AI features for its API platform, helping developers build applications that interact with users, transcribe speech, and translate languages. The new GPT-Realtime-2 model offers realistic voice simulation, enabling natural conversations with users. Unlike the previous version, this model possesses GPT-5 level reasoning capabilities and is designed to process more complex requests. Additionally, the company introduced the GPT-Realtime-Translate feature. Furthermore, the GPT-Realtime-Whisper tool offers live speech-to-text transcription, recording interactions instantly. OpenAI representatives state that these new models transform voice interfaces from simple Q&A systems into tools capable of performing complex tasks—listening, analyzing, and acting. If harmful content rules are violated during a conversation, the system automatically terminates the interaction. The new voice models are included in the OpenAI Realtime API, with pricing based on usage time or token consumption. News » Technology » OpenAI introduces new voice AI features for OpenAI API. Samsung releases One UI 8.5 update for Galaxy S26.",
+            "score": 0.99589807
+          },
+          {
+            "title": "ChatGPT's Latest Model Will Supposedly Give Less Annoying Answers - CNET",
+            "url": "https://www.cnet.com/tech/services-and-software/chatgpts-latest-model-gpt-5-5-instant/",
+            "source": "cnet.com",
+            "summary": "OpenAI says GPT-5.5 Instant will cut down on \"gratuitous emojis.\". According to OpenAI, GPT-5.5 Instant will provide clearer, more succinct and less overly-formatted answers to everyday queries. OpenAI is also leaning into improved personalization, saying GPT-5.5 Instant can use past chats, files and connected Gmail accounts to answer prompts tailored to you, your workflow and tone. The company is also rolling out new memory sources, giving you more control, context and visibility into what information ChatGPT used to create the personalized responses. You remain in control of what's in your memory: you can delete chats you no longer want to be cited, delete or change items in saved memories in settings or use temporary chats that don't use or update your memory.\". GPT-5.5 Instant is available Tuesday, replacing GPT-5.3 Instant as the default model in ChatGPT and in the API as \"chat-latest.\" OpenAI said GPT-5.3 Instant will remain available for three more months for paid users, and then will be retired.",
+            "score": 0.99549675
+          },
+          {
+            "title": "OpenAI makes its rival to Anthropic's Mythos more widely available to cyber defenders - Axios",
+            "url": "https://www.axios.com/2026/05/07/openai-gpt-55-cybersecurity-model",
+            "source": "axios.com",
+            "summary": "OpenAI is rolling out a more permissible version of GPT-5.5 — aka \"Spud\" — to vetted cyber defenders, the company said Thursday. **Why it matters**: Recent security testing suggests that GPT-5.5 model is nearly as good at finding and exploiting software bugs as Anthropic's Mythos Preview. **Driving the news:** OpenAI is opening a limited preview of GPT-5.5-Cyber to vetted cyber defenders who are \"responsible for securing critical infrastructure,\" per a press release. * A source familiar with GPT-5.5-Cyber's abilities told Axios that they were roughly on par with Mythos. * Cyber defenders who are vetted and approved for the highest tier of OpenAI's Trusted Access for Cyber program will receive a version of GPT-5.5 that has fewer guardrails than the publicly available model. **Zoom in:** The new GPT-5.5-Cyber model is specifically designed to help defenders write proofs of concept for the bugs they can find or run simulations to test their organization's security posture.",
+            "score": 0.9950177
+          },
+          {
+            "title": "OpenAI rolls out new model for cybersecurity teams a month after Anthropic's Mythos debut - CNBC",
+            "url": "https://www.cnbc.com/2026/05/07/openai-rolls-out-new-gpt-5point5-cyber-to-vetted-cybersecurity-teams.html",
+            "source": "cnbc.com",
+            "summary": "# OpenAI rolls out new model for cybersecurity teams a month after Anthropic's Mythos debut. * OpenAI said GPT-5.5-Cyber, a variation of its latest AI model, is rolling out in a limited preview capacity to vetted cybersecurity teams. * The model is trained to be more permissive on security-related tasks, OpenAI said in a blog post. OpenAI on Thursday announced that GPT-5.5-Cyber, a variation of its latest artificial intelligence model, is rolling out in a limited preview capacity to vetted cybersecurity teams, a month after rival Anthropic captivated investors and government officials with Claude Mythos Preview. The preview of GPT-5.5-Cyber is not intended to be a major step up in terms of cyber capability, but is instead trained to be more permissive on security-related tasks, OpenAI said in a blog post. In rolling out Mythos last month, Anthropic decided to limit access to a select group of companies as part of a new cybersecurity initiative called Project Glasswing. Federal agencies seek access to Mythos prompting Anthropic CEO meeting with White House.",
+            "score": 0.99066
+          }
+        ]
+      },
+      "has_error": false
+    }
+  ]
+}

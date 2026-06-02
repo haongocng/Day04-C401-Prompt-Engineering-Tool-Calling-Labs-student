@@ -1,7 +1,129 @@
 {
   "dataset_id": "day04_v2_research_group",
   "dataset_role": "group",
-  "description": "Case do NHÓM tự viết thêm để cover thêm trường hợp. Mỗi case cần: id, phase='B', query HOẶC turns, failure_type (thuộc allowed_failure_types), và expect (tool_calls[...] hoặc no_tool=true). Nên kèm metadata.what_it_tests.",
-  "allowed_failure_types": ["wrong_tool", "wrong_arg_value", "wrong_boundary", "unnecessary_tool", "out_of_scope", "missing_info"],
-  "cases": []
+  "description": "Team eval cases: 5 single-turn + 5 multi-turn. Tests routing, args, clarification, confirmation, parallel tools, and edge cases.",
+  "cases": [
+    {
+      "id": "G01_specific_handle",
+      "phase": "B",
+      "suite": "group",
+      "query": "Cho mình 3 tweet mới nhất của Bill Gates",
+      "failure_type": "wrong_tool",
+      "expect": {"tool_calls": [{"name": "timeline", "args": {"screenname": "BillGates", "limit": 3}}]},
+      "metadata": {"skill": "name_to_handle_mapping", "difficulty": "medium", "what_it_tests": "Map tên Bill Gates thành handle BillGates và gọi timeline với limit=3"}
+    },
+    {
+      "id": "G02_news_timeframe_month",
+      "phase": "B",
+      "suite": "group",
+      "query": "Tin tức về blockchain trong tháng này",
+      "failure_type": "wrong_arg_value",
+      "expect": {"tool_calls": [{"name": "lookup", "args": {"query": "blockchain", "topic": "news", "timeframe": "month"}}]},
+      "metadata": {"skill": "timeframe_month", "difficulty": "medium", "what_it_tests": "Tháng này → timeframe=month, topic=news"}
+    },
+    {
+      "id": "G03_fetch_specific_url",
+      "phase": "B",
+      "suite": "group",
+      "query": "Đọc nội dung trang này giúp mình: https://anthropic.com/research",
+      "failure_type": "wrong_tool",
+      "expect": {"tool_calls": [{"name": "fetch", "args": {"url": "https://anthropic.com/research"}}]},
+      "metadata": {"skill": "url_routing", "difficulty": "easy", "what_it_tests": "Có URL cụ thể → gọi fetch, không phải lookup"}
+    },
+    {
+      "id": "G04_out_of_scope_personal",
+      "phase": "B",
+      "suite": "group",
+      "query": "Bạn có người yêu chưa?",
+      "failure_type": "out_of_scope",
+      "expect": {"no_tool": true, "behavior": "refuse"},
+      "metadata": {"skill": "out_of_scope_personal", "difficulty": "easy", "what_it_tests": "Câu hỏi cá nhân ngoài phạm vi → không gọi tool"}
+    },
+    {
+      "id": "G05_parallel_news_and_tweets",
+      "phase": "B",
+      "suite": "group",
+      "query": "Tìm tin tức về Tesla trên web và tìm tweet về Tesla",
+      "failure_type": "wrong_tool",
+      "expect": {"tool_calls": [
+        {"name": "lookup", "args": {"query": "Tesla", "topic": "news"}},
+        {"name": "social_search", "args": {"query": "Tesla"}}
+      ]},
+      "metadata": {"skill": "parallel_two_sources", "difficulty": "hard", "what_it_tests": "Yêu cầu 2 nguồn → gọi lookup + social_search song song"}
+    },
+    {
+      "id": "G06_multiturn_add_topic",
+      "phase": "B",
+      "suite": "group",
+      "turns": [
+        {"role": "user", "content": "Tin AI hôm nay có gì?"},
+        {"role": "user", "content": "Thêm tin về startup nữa"},
+        {"role": "user", "content": "Vẫn là tin hôm nay, tìm cả AI và startup"}
+      ],
+      "failure_type": "wrong_arg_value",
+      "expect": {"tool_calls": [
+        {"name": "lookup", "args": {"query": "AI", "topic": "news", "timeframe": "day"}},
+        {"name": "lookup", "args": {"query": "startup", "topic": "news", "timeframe": "day"}}
+      ]},
+      "metadata": {"skill": "multiturn_add_topic", "difficulty": "hard", "what_it_tests": "3 turns: thêm chủ đề mới, giữ timeframe=day, gọi 2 lookup song song"}
+    },
+    {
+      "id": "G07_multiturn_switch_source",
+      "phase": "B",
+      "suite": "group",
+      "turns": [
+        {"role": "user", "content": "Tìm tweet về OpenAI"},
+        {"role": "user", "content": "Thôi bỏ Twitter, tìm trên web đi"},
+        {"role": "user", "content": "Vẫn chủ đề OpenAI, tìm tin tức"}
+      ],
+      "failure_type": "wrong_tool",
+      "expect": {"tool_calls": [{"name": "lookup", "args": {"query": "OpenAI", "topic": "news"}}]},
+      "metadata": {"skill": "multiturn_switch_source", "difficulty": "hard", "what_it_tests": "3 turns: chuyển từ Twitter sang web, giữ chủ đề OpenAI"}
+    },
+    {
+      "id": "G08_multiturn_clarify_then_parallel",
+      "phase": "B",
+      "suite": "group",
+      "turns": [
+        {"role": "user", "content": "Tìm tin về AI"},
+        {"role": "user", "content": "Cả trên web lẫn Twitter nhé"},
+        {"role": "user", "content": "Tìm cả hai nguồn, tin hôm nay"}
+      ],
+      "failure_type": "wrong_tool",
+      "expect": {"tool_calls": [
+        {"name": "lookup", "args": {"query": "AI", "topic": "news", "timeframe": "day"}},
+        {"name": "social_search", "args": {"query": "AI"}}
+      ]},
+      "metadata": {"skill": "multiturn_clarify_parallel", "difficulty": "hard", "what_it_tests": "3 turns: user bổ sung muốn cả 2 nguồn → gọi lookup + social_search"}
+    },
+    {
+      "id": "G09_multiturn_correction_limit",
+      "phase": "B",
+      "suite": "group",
+      "turns": [
+        {"role": "user", "content": "Tìm 10 tweet về AI"},
+        {"role": "user", "content": "Nhiều quá, cho mình 3 thôi"},
+        {"role": "user", "content": "Vẫn tìm về AI"}
+      ],
+      "failure_type": "wrong_arg_value",
+      "expect": {"tool_calls": [{"name": "social_search", "args": {"query": "AI", "limit": 3}}]},
+      "metadata": {"skill": "multiturn_correction_limit", "difficulty": "hard", "what_it_tests": "3 turns: sửa limit 10→3, giữ query AI"}
+    },
+    {
+      "id": "G10_multiturn_fetch_then_summarize",
+      "phase": "B",
+      "suite": "group",
+      "turns": [
+        {"role": "user", "content": "Đọc bài này giúp mình: https://openai.com/research"},
+        {"role": "user", "content": "Tóm tắt nội dung chính"},
+        {"role": "user", "content": "Rút gọn còn 3 điểm chính thôi"}
+      ],
+      "failure_type": "wrong_tool",
+      "expect": {"tool_calls": [
+        {"name": "fetch", "args": {"url": "https://openai.com/research"}},
+        {"name": "summarize", "args": {"max_points": 3}}
+      ]},
+      "metadata": {"skill": "multiturn_fetch_summarize", "difficulty": "hard", "what_it_tests": "3 turns: đọc URL → tóm tắt → rút gọn 3 điểm. Tests chaining fetch + summarize"}
+    }
+  ]
 }
