@@ -104,13 +104,30 @@ tools:
 
   # ---------------- Bonus tools ----------------
   - name: send
-    description: "Post text to a Telegram channel. IMPORTANT: Only sends when confirmed=true. Before calling this tool, you MUST first call clarify(response_type='yes_no') to get user confirmation. NEVER call send directly without confirmation."
+    description: "Send text to Telegram. Can send by chat_id or phone number. IMPORTANT: Only sends when confirmed=true. Before calling this tool, you MUST first call clarify(response_type='yes_no') to get user confirmation. NEVER call send directly without confirmation."
     parameters:
       type: object
       properties:
         text: {type: string, default: "", description: "Content to send"}
         confirmed: {type: boolean, default: false, description: "Must be true to actually send - get confirmation first via clarify(yes_no)"}
+        target: {type: string, default: "", description: "Chat ID or phone number (e.g., '0386718661' or '-1001234567890'). If empty, uses default TELEGRAM_CHAT_ID"}
       required: [text]
+
+  - name: register_contact
+    description: "Register a phone number with a Telegram chat_id. USE WHEN: user wants to register their phone number for receiving messages. User must first start a chat with the bot."
+    parameters:
+      type: object
+      properties:
+        phone: {type: string, default: "", description: "Phone number (e.g., '0386718661')"}
+        chat_id: {type: string, default: "", description: "Telegram chat_id (user gets this after messaging the bot)"}
+      required: [phone, chat_id]
+
+  - name: get_bot_info
+    description: "Get Telegram bot information and link. USE WHEN: user asks about the bot or wants to start a conversation with it. Returns bot username and link."
+    parameters:
+      type: object
+      properties: {}
+      required: []
 
   - name: policy
     description: "Search company policy documents. USE WHEN: user asks about company rules, policies, guidelines (e.g., 'theo policy công ty', 'quy định về...'). Searches internal markdown documents."

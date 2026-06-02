@@ -136,7 +136,6 @@ def init_state():
         "provider": "nrouter",
         "history_window": 5,
         "max_tool_rounds": 4,
-        "max_tool_calls": 0,  # 0 = unlimited
     }.items():
         if key not in st.session_state:
             st.session_state[key] = val
@@ -246,11 +245,8 @@ def save_trace_log(user_query: str, trace: dict) -> Path:
 
 
 # ──────────────────────────── Agent Logic ────────────────────────────
-def run_agent_query(prompt: str, system_prompt: str, openai_tools: list, prov, max_rounds: int, history_window: int, max_tool_calls: int = 0) -> dict:
-    """
-    Run agent query with optional tool call limit.
-    max_tool_calls: 0 = unlimited, >0 = limit total tool calls
-    """
+def run_agent_query(prompt: str, system_prompt: str, openai_tools: list, prov, max_rounds: int, history_window: int) -> dict:
+    """Run agent query and return result with trace."""
     history = st.session_state.messages[:-1] if st.session_state.messages and st.session_state.messages[-1]["role"] == "user" else st.session_state.messages[:]
     if history_window > 0:
         history = history[-(history_window * 2):]
@@ -265,7 +261,6 @@ def run_agent_query(prompt: str, system_prompt: str, openai_tools: list, prov, m
     all_reasoning = []
     assistant_text = ""
     total_rounds = 0
-    tool_calls_count = 0
 
     for round_index in range(1, max_rounds + 1):
         total_rounds = round_index
@@ -278,19 +273,6 @@ def run_agent_query(prompt: str, system_prompt: str, openai_tools: list, prov, m
         if not calls:
             assistant_text = response.text or ""
             break
-
-        # Check max_tool_calls limit
-        if max_tool_calls > 0 and tool_calls_count + len(calls) > max_tool_calls:
-            remaining = max_tool_calls - tool_calls_count
-            if remaining <= 0:
-                assistant_text = response.text or ""
-                all_reasoning.append({
-                    "round": round_index,
-                    "type": "limit_reached",
-                    "content": f"⚠️ Reached max tool calls limit ({max_tool_calls}). Stopping."
-                })
-                break
-            calls = calls[:remaining]
 
         assistant_text = response.text or ""
         round_trace = []
@@ -310,7 +292,6 @@ def run_agent_query(prompt: str, system_prompt: str, openai_tools: list, prov, m
             event = {"tool": call.name, "args": call.args, "result": result, "round": round_index, "elapsed": round(tool_time, 2)}
             all_tool_events.append(event)
             round_trace.append(render_tool_card(call.name, call.args, result, round_index, tool_time))
-            tool_calls_count += 1
 
             if isinstance(result, dict) and result.get("awaiting_user"):
                 assistant_text = result.get("question") or call.args.get("question") or "Bạn bổ sung thêm thông tin nhé."
@@ -319,15 +300,6 @@ def run_agent_query(prompt: str, system_prompt: str, openai_tools: list, prov, m
         all_trace_html.extend(round_trace)
 
         if any(isinstance(e["result"], dict) and e["result"].get("awaiting_user") for e in all_tool_events[-len(round_trace):]):
-            break
-
-        # Check if we hit the limit
-        if max_tool_calls > 0 and tool_calls_count >= max_tool_calls:
-            all_reasoning.append({
-                "round": round_index,
-                "type": "limit_reached",
-                "content": f"✅ Reached max tool calls limit ({max_tool_calls})."
-            })
             break
 
         tool_results_text = json.dumps(all_tool_events[-len(round_trace):], ensure_ascii=False, indent=2, default=str)
@@ -365,22 +337,6 @@ with st.sidebar:
     col1, col2 = st.columns(2)
     col1.metric("💬 Messages", len(st.session_state.messages))
     col2.metric("🔧 Tools", st.session_state.total_tool_calls)
-
-    st.divider()
-
-    st.markdown("### 🎛️ Max Tool Calls")
-    max_tool_calls = st.slider(
-        "Giới hạn số tool calls mỗi lần",
-        min_value=0,
-        max_value=20,
-        value=st.session_state.max_tool_calls,
-        help="0 = không giới hạn, 1 = chỉ 1 tool, 2 = tối đa 2 tools..."
-    )
-    st.session_state.max_tool_calls = max_tool_calls
-    if max_tool_calls == 0:
-        st.caption("⚡ Không giới hạn — Agent tự quyết định")
-    else:
-        st.caption(f"🔒 Giới hạn: tối đa {max_tool_calls} tool call(s)")
 
     st.divider()
 
@@ -463,7 +419,7 @@ if prompt := st.chat_input("Ask me anything about research, news, tweets..."):
             prov = make_provider(provider)
 
             status.info("🤔 Agent is thinking...")
-            result = run_agent_query(prompt, system_prompt, openai_tools, prov, st.session_state.max_tool_rounds, st.session_state.history_window, st.session_state.max_tool_calls)
+            result = run_agent_query(prompt, system_prompt, openai_tools, prov, st.session_state.max_tool_rounds, st.session_state.history_window)
 
             # Show trace (collapsible)
             if result["trace_html"]:

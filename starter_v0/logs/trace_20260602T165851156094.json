@@ -1,0 +1,188 @@
+{
+  "timestamp": "2026-06-02T16:58:51",
+  "user_query": "Tìm paper có chứa keyword con rán",
+  "model_response": "Bạn muốn tìm paper về chủ đề nào? Vui lòng mô tả rõ hơn hoặc cho mình từ khóa tiếng Anh để tìm kiếm chính xác hơn trên arXiv.",
+  "total_rounds": 2,
+  "total_tool_calls": 2,
+  "steps": [
+    {
+      "step": 1,
+      "action": "tool_call",
+      "tool": "papers",
+      "args": {
+        "query": "con rán",
+        "max_results": 5,
+        "sort_by": "relevance"
+      },
+      "result_preview": "Found 5 items: Random Reed-Solomon Codes Achieve the Half-Singleton Bound for Insertions and De",
+      "result_full": {
+        "tool": "arxiv_search",
+        "query": "con rán",
+        "api_query": "all:con",
+        "total_results": 49961,
+        "items": [
+          {
+            "arxiv_id": "2407.07299v1",
+            "title": "Random Reed-Solomon Codes Achieve the Half-Singleton Bound for Insertions and Deletions over Linear-Sized Alphabets",
+            "summary": "In this paper, we prove that with high probability, random Reed-Solomon codes approach the half-Singleton bound - the optimal rate versus error tradeoff for linear insdel codes - with linear-sized alphabets. More precisely, we prove that, for any $ε>0$ and positive integers $n$ and $k$, with high probability, random Reed--Solomon codes of length $n$ and dimension $k$ can correct $(1-\\varepsilon)n-2k+1$ adversarial insdel errors over alphabets of size $n+2^{\\mathsf{poly}(1/\\varepsilon)}k$. This significantly improves upon the alphabet size demonstrated in the work of Con, Shpilka, and Tamo (IEEE TIT, 2023), who showed the existence of Reed--Solomon codes with exponential alphabet size $\\widetilde O\\left(\\binom{n}{2k-1}^2\\right)$ precisely achieving the half-Singleton bound. Our methods are inspired by recent works on list-decoding Reed-Solomon codes. Brakensiek-Gopi-Makam (STOC 2023) showed that random Reed-Solomon codes are list-decodable up to capacity with exponential-sized alphabets, and Guo-Zhang (FOCS 2023) and Alrabiah-Guruswami-Li (STOC 2024) improved the alphabet-size to linear. We achieve a similar alphabet-size reduction by similarly establishing strong bounds on the probability that certain random rectangular matrices are full rank. To accomplish this in our insdel context, our proof combines the random matrix techniques from list-decoding with structural properties of Longest Common Subsequences.",
+            "authors": [
+              "Roni Con",
+              "Zeyu Guo",
+              "Ray Li",
+              "Zihan Zhang"
+            ],
+            "published": "2024-07-10T01:41:15Z",
+            "updated": "2024-07-10T01:41:15Z",
+            "url": "http://arxiv.org/abs/2407.07299v1",
+            "pdf_url": "https://arxiv.org/pdf/2407.07299v1",
+            "source": "arxiv.org",
+            "primary_category": "cs.IT",
+            "categories": [
+              "cs.IT",
+              "cs.DS",
+              "math.CO"
+            ]
+          },
+          {
+            "arxiv_id": "2510.26113v1",
+            "title": "EgoExo-Con: Exploring View-Invariant Video Temporal Understanding",
+            "summary": "Can Video-LLMs achieve consistent temporal understanding when videos capture the same event from different viewpoints? To study this, we introduce EgoExo-Con (Consistency), a benchmark of comprehensively synchronized egocentric and exocentric video pairs with human-refined queries in natural language. EgoExo-Con emphasizes two temporal understanding tasks: Temporal Verification and Temporal Grounding. It evaluates not only correctness but consistency across viewpoints. Our analysis reveals two critical limitations of existing Video-LLMs: (1) models often fail to maintain consistency, with results far worse than their single-view performances. (2) When naively finetuned with synchronized videos of both viewpoints, the models show improved consistency but often underperform those trained on a single view. For improvements, we propose View-GRPO, a novel reinforcement learning framework that effectively strengthens view-specific temporal reasoning while encouraging consistent comprehension across viewpoints. Our method demonstrates its superiority over naive SFT and GRPO, especially for improving cross-view consistency. All resources will be made publicly available.",
+            "authors": [
+              "Minjoon Jung",
+              "Junbin Xiao",
+              "Junghyun Kim",
+              "Byoung-Tak Zhang",
+              "Angela Yao"
+            ],
+            "published": "2025-10-30T03:53:22Z",
+            "updated": "2025-10-30T03:53:22Z",
+            "url": "http://arxiv.org/abs/2510.26113v1",
+            "pdf_url": "https://arxiv.org/pdf/2510.26113v1",
+            "source": "arxiv.org",
+            "primary_category": "cs.CV",
+            "categories": [
+              "cs.CV",
+              "cs.AI"
+            ]
+          },
+          {
+            "arxiv_id": "2504.16929v1",
+            "title": "I-Con: A Unifying Framework for Representation Learning",
+            "summary": "As the field of representation learning grows, there has been a proliferation of different loss functions to solve different classes of problems. We introduce a single information-theoretic equation that generalizes a large collection of modern loss functions in machine learning. In particular, we introduce a framework that shows that several broad classes of machine learning methods are precisely minimizing an integrated KL divergence between two conditional distributions: the supervisory and learned representations. This viewpoint exposes a hidden information geometry underlying clustering, spectral methods, dimensionality reduction, contrastive learning, and supervised learning. This framework enables the development of new loss functions by combining successful techniques from across the literature. We not only present a wide array of proofs, connecting over 23 different approaches, but we also leverage these theoretical results to create state-of-the-art unsupervised image classifiers that achieve a +8% improvement over the prior state-of-the-art on unsupervised classification on ImageNet-1K. We also demonstrate that I-Con can be used to derive principled debiasing methods which improve contrastive representation learners.",
+            "authors": [
+              "Shaden Alshammari",
+              "John Hershey",
+              "Axel Feldmann",
+              "William T. Freeman",
+              "Mark Hamilton"
+            ],
+            "published": "2025-04-23T17:59:01Z",
+            "updated": "2025-04-23T17:59:01Z",
+            "url": "http://arxiv.org/abs/2504.16929v1",
+            "pdf_url": "https://arxiv.org/pdf/2504.16929v1",
+            "source": "arxiv.org",
+            "primary_category": "cs.LG",
+            "categories": [
+              "cs.LG",
+              "cs.AI",
+              "cs.CV",
+              "cs.IT"
+            ]
+          },
+          {
+            "arxiv_id": "2309.01616v1",
+            "title": "Large-Scale Features of the CON Galaxy NGC4418 with MUSE",
+            "summary": "Compact obscured nuclei (CONs) are relatively common in the centers of local (U)LIRGs, yet their nature remains unknown. Both AGN activity and extreme nuclear starbursts have been suggested as plausible nuclear power sources. The prevalence of outflows in these systems suggest that CONs represent a key phase in the nuclear feedback cycle, in which material is ejected from the central regions of the galaxy. Here, we present results from MUSE for the confirmed local CON galaxy NGC4418. For the first time we spatially map the spectral features and kinematics of the galaxy in the optical, revealing several previously unknown structures. In particular, we discover a bilateral outflow along the minor axis, an outflowing bubble, several knot structures and a receding outflow partially obscured by the galactic disk. Based on the properties of these features, we conclude that the CON in NGC4418 is most likely powered by an AGN.",
+            "authors": [
+              "C. F. Wethers",
+              "S. Aalto",
+              "G. C. Privon",
+              "F. Stanley",
+              "J. Gallagher",
+              "M. Gorski",
+              "S. König",
+              "K. Onishi",
+              "C. Yang"
+            ],
+            "published": "2023-09-04T13:58:43Z",
+            "updated": "2023-09-04T13:58:43Z",
+            "url": "http://arxiv.org/abs/2309.01616v1",
+            "pdf_url": "https://arxiv.org/pdf/2309.01616v1",
+            "source": "arxiv.org",
+            "primary_category": "astro-ph.GA",
+            "categories": [
+              "astro-ph.GA"
+            ]
+          },
+          {
+            "arxiv_id": "2102.13563v1",
+            "title": "CON-quest: Searching for the most obscured galaxy nuclei",
+            "summary": "Some luminous and ultraluminous infrared galaxies (LIRGs and ULIRGs) host extremely compact and dusty nuclei. The intense infrared radiation arising from warm dust in these sources is prone to excite vibrational levels of molecules such as HCN. This results in emission from the rotational transitions of vibrationally excited HCN (HCN-vib), with the brightest emission found in compact obscured nuclei (CONs). We aim to establish how common CONs are in the local Universe, and whether their prevalence depends on the luminosity or other properties of the host galaxy. We have conducted an Atacama Large Millimeter/submillimeter Array (ALMA) survey of the rotational J=3-2 transition of HCN-vib in a sample of 46 far-infrared luminous galaxies. Compact obscured nuclei are identified in 38 percent of ULIRGs, 21 percent of LIRGs, and 0 percent of lower luminosity galaxies. We find no dependence on the inclination of the host galaxy, but strong evidence of lower IRAS 25 to 60 μm flux density ratios (f25/f60) in CONs compared to the rest of the sample. Furthermore, we find that CONs have stronger silicate features (s9.7μm) but similar PAH equivalent widths (EQW6.2μm) compared to other galaxies. In the local Universe, CONs are primarily found in (U)LIRGs. High resolution continuum observations of the individual nuclei are required to determine if the CON phenomenon is related to the inclinations of the nuclear disks. The lower f25/f60 ratios in CONs as well as the results for the mid-infrared diagnostics investigated are consistent with large dust columns shifting the nuclear radiation to longer wavelengths, making the mid- and far-infrared \"photospheres\" significantly cooler than the interior regions. To assess the importance of CONs in the context of galaxy evolution, it is necessary to extend this study to higher redshifts where (U)LIRGs are more common.",
+            "authors": [
+              "N. Falstad",
+              "S. Aalto",
+              "S. König",
+              "K. Onishi",
+              "S. Muller",
+              "M. Gorski",
+              "M. Sato",
+              "F. Stanley",
+              "F. Combes",
+              "E. González-Alfonso",
+              "J. G. Mangum",
+              "A. S. Evans",
+              "L. Barcos-Muñoz",
+              "G. C. Privon",
+              "S. T. Linden",
+              "T. Díaz-Santos",
+              "S. Martín",
+              "K. Sakamoto",
+              "N. Harada",
+              "G. A. Fuller",
+              "J. S. Gallagher",
+              "P. P. van der Werf",
+              "S. Viti",
+              "T. R. Greve",
+              "S. García-Burillo",
+              "C. Henkel",
+              "M. Imanishi",
+              "T. Izumi",
+              "Y. Nishimura",
+              "C. Ricci",
+              "S. Mühle"
+            ],
+            "published": "2021-02-26T16:07:42Z",
+            "updated": "2021-02-26T16:07:42Z",
+            "url": "http://arxiv.org/abs/2102.13563v1",
+            "pdf_url": "https://arxiv.org/pdf/2102.13563v1",
+            "source": "arxiv.org",
+            "primary_category": "astro-ph.GA",
+            "categories": [
+              "astro-ph.GA"
+            ]
+          }
+        ],
+        "rate_limit_note": "arXiv may return 429 if called too frequently; this tool waits at least 3 seconds between requests in-process."
+      },
+      "has_error": false
+    },
+    {
+      "step": 2,
+      "action": "tool_call",
+      "tool": "clarify",
+      "args": {
+        "question": "Bạn muốn tìm paper về chủ đề nào? Vui lòng mô tả rõ hơn hoặc cho mình từ khóa tiếng Anh để tìm kiếm chính xác hơn trên arXiv.",
+        "response_type": "text"
+      },
+      "result_preview": "Waiting: Bạn muốn tìm paper về chủ đề nào? Vui lòng mô tả rõ hơn hoặc cho mình từ khóa tiếng Anh để tìm kiếm chính xác hơn trên arXiv.",
+      "result_full": {
+        "tool": "ask_user",
+        "question": "Bạn muốn tìm paper về chủ đề nào? Vui lòng mô tả rõ hơn hoặc cho mình từ khóa tiếng Anh để tìm kiếm chính xác hơn trên arXiv.",
+        "response_type": "text",
+        "options": [],
+        "awaiting_user": true
+      },
+      "has_error": false
+    }
+  ]
+}

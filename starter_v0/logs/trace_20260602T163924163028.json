@@ -1,0 +1,27 @@
+{
+  "timestamp": "2026-06-02T16:39:24",
+  "user_query": "cho tôi xem tweet mới nhất của Hằng",
+  "model_response": "Bạn muốn xem tweet của ai? Vui lòng cung cấp tên đầy đủ hoặc Twitter handle.",
+  "total_rounds": 1,
+  "total_tool_calls": 1,
+  "steps": [
+    {
+      "step": 1,
+      "action": "tool_call",
+      "tool": "clarify",
+      "args": {
+        "question": "Bạn muốn xem tweet của ai? Vui lòng cung cấp tên đầy đủ hoặc Twitter handle.",
+        "response_type": "text"
+      },
+      "result_preview": "Waiting: Bạn muốn xem tweet của ai? Vui lòng cung cấp tên đầy đủ hoặc Twitter handle.",
+      "result_full": {
+        "tool": "ask_user",
+        "question": "Bạn muốn xem tweet của ai? Vui lòng cung cấp tên đầy đủ hoặc Twitter handle.",
+        "response_type": "text",
+        "options": [],
+        "awaiting_user": true
+      },
+      "has_error": false
+    }
+  ]
+}

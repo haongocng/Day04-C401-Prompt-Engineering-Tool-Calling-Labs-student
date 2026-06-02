@@ -1,0 +1,27 @@
+{
+  "timestamp": "2026-06-02T17:02:56",
+  "user_query": "gửi tweet \"hello\" cho 0386718661",
+  "model_response": "Bạn muốn tôi giúp gì? Ví dụ:\n1. Tìm tweet của một người cụ thể (cho mình tên hoặc Twitter handle)\n2. Tìm tin tức theo chủ đề\n3. Đọc nội dung từ một link\n\nBạn vui lòng nêu rõ hơn nhé!",
+  "total_rounds": 1,
+  "total_tool_calls": 1,
+  "steps": [
+    {
+      "step": 1,
+      "action": "tool_call",
+      "tool": "clarify",
+      "args": {
+        "question": "Bạn muốn tôi giúp gì? Ví dụ:\n1. Tìm tweet của một người cụ thể (cho mình tên hoặc Twitter handle)\n2. Tìm tin tức theo chủ đề\n3. Đọc nội dung từ một link\n\nBạn vui lòng nêu rõ hơn nhé!",
+        "response_type": "text"
+      },
+      "result_preview": "Waiting: Bạn muốn tôi giúp gì? Ví dụ:\n1. Tìm tweet của một người cụ thể (cho mình tên hoặc Twitter handle)\n2. Tìm tin tức theo chủ đề\n3. Đọc nội dung từ một link\n\nBạn vui lòng nêu rõ hơn nhé!",
+      "result_full": {
+        "tool": "ask_user",
+        "question": "Bạn muốn tôi giúp gì? Ví dụ:\n1. Tìm tweet của một người cụ thể (cho mình tên hoặc Twitter handle)\n2. Tìm tin tức theo chủ đề\n3. Đọc nội dung từ một link\n\nBạn vui lòng nêu rõ hơn nhé!",
+        "response_type": "text",
+        "options": [],
+        "awaiting_user": true
+      },
+      "has_error": false
+    }
+  ]
+}

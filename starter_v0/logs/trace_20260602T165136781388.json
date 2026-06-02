@@ -1,0 +1,88 @@
+{
+  "timestamp": "2026-06-02T16:51:36",
+  "user_query": "Mọi người nói gì về GPT-5 trên Twitter?",
+  "model_response": "Dưới đây là những gì mọi người đang nói về GPT-5 trên Twitter:\n\n## 🔥 Tweet nổi bật về GPT-5\n\n**1. @JulianGoldieSEO**\n> \"OpenAI’s NEW GPT 5 (FREE!) 🤯\"\n- 📅 Mon Jun 01, 2026\n- ❤️ 3 likes | 🔁 2 retweets | 👁️ 597 views\n\n**2. @bindureddy**\n> \"🚨 Agent Swarm - Build Complex SaaS Apps And Automations On The Abacus AI Super Computer! Create multi-agent swarms using top models including Opus 4.8, Gemini 3.5 and GPT 5.5\"\n- 📅 Tue Jun 02, 2026\n- ❤️ 270 likes | 🔁 14 retweets | 👁️ 746,457 views\n\n**3. @itsPaulAi**\n> \"So Alibaba has released Qwen-3.7-Max… and it’s really good. You can connect it easily to Hermes Agent or OpenCode to basically replace GPT-5.5 or Opus 4.7. 3.3x cheaper output vs Opus 4.7, 4.0x cheaper output than GPT-5.5\"\n- 📅 Sun May 24, 2026\n- ❤️ 361 likes | 🔁 42 retweets | 👁️ 39,799 views\n\n**4. @rewind02**\n> \"Kimi K2.6 topped every open-source leaderboard when it dropped... debugging: ranked #1, outperforms Claude Opus 4.7, GPT 5.4, and Gemini 3.1 Pro\"\n- 📅 Sun May 31, 2026\n- ❤️ 31 likes | 🔁 6 retweets | 👁️ 1,155 views\n\n**5. @kirillk_web3**\n> \"🚨do you understand what China just dropped... beats GPT-5 on almost every benchmark. Fully open source. 1 trillion parameters. Trained for $4.6M vs OpenAI's $100M.\"\n- 📅 Mon Jun 01, 2026\n- ❤️ 30 likes | 🔁 5 retweets | 👁️ 4,563 views\n\n## 📊 Tổng quan xu hướng:\n- **GPT-5/5.5** được nhắc đến như một chuẩn mực để so sánh\n- Nhiều tweet so sánh **chi phí** và **hiệu suất** của GPT-5 với các model khác\n- Có sự cạnh tranh từ các model như **Kimi K2.6**, **Qwen-3.7-Max**, **Claude Opus**\n- Người dùng quan tâm đến **tính miễn phí** và **khả năng tiếp cận** của GPT-5\n\nBạn muốn tìm hiểu thêm về khía cạnh nào của GPT-5 không?",
+  "total_rounds": 2,
+  "total_tool_calls": 1,
+  "steps": [
+    {
+      "step": 1,
+      "action": "tool_call",
+      "tool": "social_search",
+      "args": {
+        "query": "GPT-5",
+        "search_type": "Top",
+        "limit": 5
+      },
+      "result_preview": "Found 5 items: OpenAI’s NEW GPT 5 (FREE!) 🤯 https://t.co/U1yDw0bU6F",
+      "result_full": {
+        "tool": "search_tweets",
+        "query": "GPT-5",
+        "search_type": "Top",
+        "items": [
+          {
+            "title": "OpenAI’s NEW GPT 5 (FREE!) 🤯 https://t.co/U1yDw0bU6F",
+            "summary": "OpenAI’s NEW GPT 5 (FREE!) 🤯 https://t.co/U1yDw0bU6F",
+            "url": "https://x.com/JulianGoldieSEO/status/2061434753535066593",
+            "source": "@JulianGoldieSEO",
+            "date": "Mon Jun 01 13:08:39 +0000 2026",
+            "metrics": {
+              "favorites": 3,
+              "retweets": 2,
+              "views": "597"
+            }
+          },
+          {
+            "title": "🚨 Agent Swarm - Build Complex SaaS Apps And Automations On The Abacus AI Super Computer! ",
+            "summary": "🚨 Agent Swarm - Build Complex SaaS Apps And Automations On The Abacus AI Super Computer! \n\nCreate multi-agent swarms using top models including Opus 4.8,  Gemini 3.5 and GPT 5.5\n\nEach agent excels at different tasks - coding, testing, mobile app, research and monitoring\n\nMaster agent orchestrates worker agents - use english to instruct the master",
+            "url": "https://x.com/bindureddy/status/2061654798919696549",
+            "source": "@bindureddy",
+            "date": "Tue Jun 02 03:43:02 +0000 2026",
+            "metrics": {
+              "favorites": 270,
+              "retweets": 14,
+              "views": "746457"
+            }
+          },
+          {
+            "title": "So Alibaba has released Qwen-3.7-Max… and it’s really good.",
+            "summary": "So Alibaba has released Qwen-3.7-Max… and it’s really good.\n\nYou can connect it easily to Hermes Agent or OpenCode to basically replace GPT-5.5 or Opus 4.7.\n\n- 3.3x cheaper output vs Opus 4.7\n- 4.0x cheaper output than GPT-5.5\n\n(And  2x cheaper input compared to both)\n\nEverything you need to get started in post below",
+            "url": "https://x.com/itsPaulAi/status/2058612058581864715",
+            "source": "@itsPaulAi",
+            "date": "Sun May 24 18:12:16 +0000 2026",
+            "metrics": {
+              "favorites": 361,
+              "retweets": 42,
+              "views": "39799"
+            }
+          },
+          {
+            "title": "Kimi K2.6 topped every open-source leaderboard when it dropped",
+            "summary": "Kimi K2.6 topped every open-source leaderboard when it dropped\n\nhere's the honest breakdown after real-world vibe coding tests:\n\n> Kimi 2.6 jumped from #17 to #5 overall on BridgeBench the moment it launched\n> debugging: ranked #1. outperforms Claude Opus 4.7, GPT 5.4, and Gemini 3.1 Pro\n> hallucination: ranked #3 across 175 questions\n> refactoring: ranked #5. competitive with the best closed models in the world\n> 262,000 token context window. $0.95 per million input tokens. for the tasks it's good at, the cost advantage is real\n\nagent swarm mode is genuinely new: spawns specialized sub-agents - asset generator, game engine developer, gameplay developer - working in parallel on a single project\n\nthe part most people won't say out loud:\n\n> the real-world UI output is noticeably worse than Claude Opus 4.7\n> it adds features you didn't ask for. lava lamp test: instead of building what was requested, it invented speed controls, glow selectors, and color pickers\n> Flappy Bird failed. Snake failed. Breakout marked destroyed blocks with an \"X.\" these are not edge cases - they're standard vibe coding tasks\n> benchmarks are being gamed. labs train specifically to ace the tests everyone watches\n\nthe honest verdict:\n\nbest open-source vibe coding model available right now\n\nnot ready for complex production workflows\n\nuse it for debugging. be careful with everything else\n\nFULL BREAKDOWN AND LIVE DEMOS BELOW the most thorough real-world test of Kimi 2.6 I've seen since launch",
+            "url": "https://x.com/rewind02/status/2061067434044395593",
+            "source": "@rewind02",
+            "date": "Sun May 31 12:49:03 +0000 2026",
+            "metrics": {
+              "favorites": 31,
+              "retweets": 6,
+              "views": "1155"
+            }
+          },
+          {
+            "title": "🚨do you understand what China just dropped.",
+            "summary": "🚨do you understand what China just dropped.\n\na 16-year-old uploaded a 100-page PDF. got a full visual presentation in 2 minutes. ChatGPT couldn't handle it. Kimi K2.6 did.\n\nhere's the part nobody is talking about:\n> beats GPT-5 on almost every benchmark.\n> fully open source. 1 trillion parameters.\n> trained for $4.6M vs OpenAI's $100M.\n> runs on a Mac Studio at home. no data center needed.\n\nChina quietly changed the rules again.\nwhile everyone was looking the other way.\n\nthe 7 free Kimi Skills guide is below.",
+            "url": "https://x.com/kirillk_web3/status/2061370493920280723",
+            "source": "@kirillk_web3",
+            "date": "Mon Jun 01 08:53:18 +0000 2026",
+            "metrics": {
+              "favorites": 30,
+              "retweets": 5,
+              "views": "4563"
+            }
+          }
+        ]
+      },
+      "has_error": false
+    }
+  ]
+}

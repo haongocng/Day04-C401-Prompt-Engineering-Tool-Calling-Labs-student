@@ -1,0 +1,27 @@
+{
+  "timestamp": "2026-06-02T16:27:05",
+  "user_query": "gửi telegram theo số 0393255609",
+  "model_response": "Bạn muốn gửi **nội dung gì** lên Telegram? Vui lòng cung cấp nội dung cụ thể (tin tức, bài viết, thông tin...) để mình hỗ trợ bạn nhé.",
+  "total_rounds": 1,
+  "total_tool_calls": 1,
+  "steps": [
+    {
+      "step": 1,
+      "action": "tool_call",
+      "tool": "clarify",
+      "args": {
+        "question": "Bạn muốn gửi **nội dung gì** lên Telegram? Vui lòng cung cấp nội dung cụ thể (tin tức, bài viết, thông tin...) để mình hỗ trợ bạn nhé.",
+        "response_type": "text"
+      },
+      "result_preview": "Waiting: Bạn muốn gửi **nội dung gì** lên Telegram? Vui lòng cung cấp nội dung cụ thể (tin tức, bài viết, thông tin...) để mình hỗ trợ bạn nhé.",
+      "result_full": {
+        "tool": "ask_user",
+        "question": "Bạn muốn gửi **nội dung gì** lên Telegram? Vui lòng cung cấp nội dung cụ thể (tin tức, bài viết, thông tin...) để mình hỗ trợ bạn nhé.",
+        "response_type": "text",
+        "options": [],
+        "awaiting_user": true
+      },
+      "has_error": false
+    }
+  ]
+}

@@ -1,0 +1,297 @@
+{
+  "timestamp": "2026-06-02T16:56:22",
+  "user_query": "tóm tắt cho tôi các model hot nhất trên twitter",
+  "model_response": "# 📊 Top Models Trending on Twitter\n\nDưới đây là tổng hợp các \"model\" đang hot nhất trên Twitter hiện nay:\n\n---\n\n## 🤖 AI Models\n\n### 1. **Claude Opus 4.8** (Anthropic)\nPhiên bản mới nhất của Anthropic, được release ngày 28/5/2026:\n- **Nổi bật với tính \"trung thực\"** - tự nhận ra và báo cáo lỗi của mình\n- Cải thiện coding, agentic skills, reasoning\n- Tính năng **Dynamic Workflows** - có thể chạy hàng trăm subagents song song\n- Fast mode chạy nhanh gấp 2.5x, giá rẻ hơn 3x so với phiên bản trước\n- **Mythos-class model** sắp ra mắt trong vài tuần tới\n\n> *\"Claude Opus 4.8 is the only model to complete every case end-to-end on Super-Agent benchmark\"* - Anthropic\n\n🔗 [anthropic.com](https://www.anthropic.com/news/claude-opus-4-8)\n\n---\n\n### 2. **Action Model** (Community-Owned AI)\n- **420,000+ người** đã cam kết xây dựng\n- Mục tiêu: AI sở hữu cộng đồng, không thuộc về Big Tech\n- Đang viral với thông điệp dân chủ hóa AI\n\n🔗 [@ActionModelAI](https://x.com/ActionModelAI/status/2061731486760341889)\n\n---\n\n## 🚗 Automotive Model\n\n### 3. **Tesla Model 2** (2026)\n- Giá chỉ **$15,990** - xe EV giá rẻ nhất của Tesla\n- Đang gây sốt trên Twitter với **198K views**, 2,792 likes\n- Được gọi là \"cuộc ra mắt xe gây chấn động nhất lịch sử hiện đại\"\n\n🔗 [@teslacarsonly](https://x.com/teslacarsonly/status/2061024073191194707)\n\n---\n\n## 👩 AI Virtual Models (Influencer AI)\n- Xu hướng tạo **AI influencer/models** đang bùng nổ\n- Fanvue đạt **$100M ARR** - AI creators chiếm 15% revenue\n- Top 5% operators kiếm **$30k–$60k/tháng**\n- Công cụ: Higgsfield + ElevenLabs + Claude (~$150/tháng)\n\n---\n\nBạn muốn tìm hiểu thêm về model nào cụ thể không? 🎯",
+  "total_rounds": 4,
+  "total_tool_calls": 4,
+  "steps": [
+    {
+      "step": 1,
+      "action": "tool_call",
+      "tool": "social_search",
+      "args": {
+        "query": "model",
+        "search_type": "Top",
+        "limit": 10
+      },
+      "result_preview": "Found 10 items: He was told you can't create influencers with AI.",
+      "result_full": {
+        "tool": "search_tweets",
+        "query": "model",
+        "search_type": "Top",
+        "items": [
+          {
+            "title": "He was told you can't create influencers with AI.",
+            "summary": "He was told you can't create influencers with AI.\n\n30 days later his AI model had 103,000 followers and was clearing $14,000/month.\n\nShe doesn't have a name. She doesn't have a passport. She has a Soul ID from Higgsfield, a voice from ElevenLabs, and scripts from Claude. $150/month to run the whole thing.\n\nMost people who said it couldn't be done are still saying it.\n\nFanvue hit $100M ARR in January 2026. AI creators now account for 15% of total platform revenue. The top 5% of AI model operators clear $30k–$60k/month.\n\nThere are 7 ways to do this. Most people only know 2.\n\nSponsored posts. Subscription platforms. UGC ads for brands. TikTok Shop. YouTube. Affiliate. Licensing the face to companies that need a model without hiring one.\n\nThe tools are the same for everyone. Higgsfield, ElevenLabs, Claude. $150/month. What separates the $500/month operators from the $50k/month ones isn't the tools. It's who figures out distribution first.\n\nThe window between \"this is possible\" and \"this is saturated\" is closing. It was already open when he started. It's still open now. Not for long.",
+            "url": "https://x.com/0xAddx/status/2061569797771649159",
+            "source": "@0xAddx",
+            "date": "Mon Jun 01 22:05:16 +0000 2026",
+            "metrics": {
+              "favorites": 5,
+              "retweets": 0,
+              "views": "228"
+            }
+          },
+          {
+            "title": "@BernieSanders This is great for America, but would about the rest of the world?",
+            "summary": "@BernieSanders This is great for America, but would about the rest of the world?\n\nAI ownership shouldn’t be limited to one country or a handful of billionaires.\n\nThat’s why we built Action Model: a community-owned AI model with 420k+ people already committed to building a fairer AI future. https://t.co/oQ8sXmdTrf",
+            "url": "https://x.com/ActionModelAI/status/2061735437702427064",
+            "source": "@ActionModelAI",
+            "date": "Tue Jun 02 09:03:28 +0000 2026",
+            "metrics": {
+              "favorites": 129,
+              "retweets": 52,
+              "views": "3024"
+            }
+          },
+          {
+            "title": "A lot of people feel powerless when it comes to AI.",
+            "summary": "A lot of people feel powerless when it comes to AI.\n\nLike the future is being decided by Big Tech, billionaires, and governments.\n\nBut it doesn't have to be that way.\n\nEvery person who joins Action Model is helping build an alternative.\n\nAn AI model owned by the people who help train it.\n\nOn your own, you can't compete with Big Tech.\n\nTogether, in the hundreds of thousands and eventually millions, we can.\n\nThe future of AI is still being written.\n\nChoose to be part of it, before it's too late.",
+            "url": "https://x.com/ActionModelAI/status/2061731486760341889",
+            "source": "@ActionModelAI",
+            "date": "Tue Jun 02 08:47:46 +0000 2026",
+            "metrics": {
+              "favorites": 242,
+              "retweets": 160,
+              "views": "1800"
+            }
+          },
+          {
+            "title": "Young Thug addresses a video of him dancing with an IG model that went VIRAL:",
+            "summary": "Young Thug addresses a video of him dancing with an IG model that went VIRAL:\n\n“I don't know that girl or want too, no shade to her tho she's beautiful”\n\nhttps://t.co/hXrBwrYWio",
+            "url": "https://x.com/DailyLoud/status/2028152395570569381",
+            "source": "@DailyLoud",
+            "date": "Sun Mar 01 16:56:27 +0000 2026",
+            "metrics": {
+              "favorites": 758,
+              "retweets": 42,
+              "views": "48621"
+            }
+          },
+          {
+            "title": "You’re innocently shopping for shower heads at Home Depot when you catch a woman doing extensive “research” on the displ",
+            "summary": "You’re innocently shopping for shower heads at Home Depot when you catch a woman doing extensive “research” on the display model.\n\nShe’s out here testing every possible angle, position, and knee placement like she’s filming a private OnlyFans special in aisle 17.\n\nWe are not buying a shower, we’re buying whatever fantasy she’s living in there 😂🛒🚿",
+            "url": "https://x.com/HistorianUSA1/status/2061609340591595977",
+            "source": "@HistorianUSA1",
+            "date": "Tue Jun 02 00:42:24 +0000 2026",
+            "metrics": {
+              "favorites": 188,
+              "retweets": 119,
+              "views": "46572"
+            }
+          },
+          {
+            "title": "BREAKING: Tesla FINALLY Opens Pre-Orders for the 2026 Model 2 — and the internet is exploding. Priced at only $15,990, t",
+            "summary": "BREAKING: Tesla FINALLY Opens Pre-Orders for the 2026 Model 2 — and the internet is exploding. Priced at only $15,990, this compact EV is already being called the most disruptive car launch in modern history. https://t.co/dbsTO8G9Ww",
+            "url": "https://x.com/teslacarsonly/status/2061024073191194707",
+            "source": "@teslacarsonly",
+            "date": "Sun May 31 09:56:45 +0000 2026",
+            "metrics": {
+              "favorites": 2792,
+              "retweets": 625,
+              "views": "198634"
+            }
+          },
+          {
+            "title": "Most AI video companies are built by engineers trying to learn marketing on the fly.",
+            "summary": "Most AI video companies are built by engineers trying to learn marketing on the fly.\n\nOne company inverted the model.\n\nThey took an elite performance agency and automated its entire brain. That's Airpost.\n\nHere's everything to know: https://t.co/0ZvKSlTYbm",
+            "url": "https://x.com/tussiwe/status/2061658955483414950",
+            "source": "@tussiwe",
+            "date": "Tue Jun 02 03:59:33 +0000 2026",
+            "metrics": {
+              "favorites": 140,
+              "retweets": 79,
+              "views": "61970"
+            }
+          },
+          {
+            "title": "FREE access to Claude Opus 4.8 just opened on Chorus. Max plan costs $200/month. You can get it for free.",
+            "summary": "FREE access to Claude Opus 4.8 just opened on Chorus. Max plan costs $200/month. You can get it for free.\n\nChorus gives you every latest Claude model including Opus 4.8 on the Max plan.\n\nHere's the exact flow:\n\n→ chorus(.)com - register an account\n→ select a plan - hit \"continue free trial\"\n→ once inside, go to Settings bottom left\n→ Billing - two plans available, Pro and Max\n→ select Max\n→ add your card and confirm. You can delete the card later (I always set up a card with no money on it)\n\nTrial works with your own card too - tested it myself, went through without issues.\n\n$200/month plan. Free trial. Opus 4.8 available immediately.\n\nWindow is open right now. This method works right away, I've tried it myself.",
+            "url": "https://x.com/Atenov_D/status/2061447185376366896",
+            "source": "@Atenov_D",
+            "date": "Mon Jun 01 13:58:03 +0000 2026",
+            "metrics": {
+              "favorites": 386,
+              "retweets": 23,
+              "views": "59891"
+            }
+          },
+          {
+            "title": "Kendall Jenner explains why learning to say no changed her life",
+            "summary": "Kendall Jenner explains why learning to say no changed her life\n\n“I was 14 years old when I decided I wanted to be a model and I didn't stop until I was 24”\n\n“I was extremely overworked, not my happiest. I was always saying yes because I felt really grateful and honored to be in the position I was in”\n\n“I was always saying yes and it just took a lot out of me to the point where I just wasn't happy anymore and so I had to set those boundaries for myself when I was about 23 or 24”\n\n“I was like I want to continue to do this because this is what I love but I need to start saying no when I can and prioritizing my happiness and my well-being and it's done wonders for me”",
+            "url": "https://x.com/Jackkk/status/2061462767069172153",
+            "source": "@Jackkk",
+            "date": "Mon Jun 01 14:59:58 +0000 2026",
+            "metrics": {
+              "favorites": 2486,
+              "retweets": 59,
+              "views": "1661956"
+            }
+          },
+          {
+            "title": "This is amazing. Do this:",
+            "summary": "This is amazing. Do this:\n\n1. Set model to Opus 4.8\n2. Reasoning effort to /ultracode\n\nEnables Claude Code's new Dynamic Workflows.\n\nClaude will autonomously detect complex tasks, write an orchestration script, and spawn an agent swarm. https://t.co/UmjAvbj9xz",
+            "url": "https://x.com/daniel_mac8/status/2060096270430027814",
+            "source": "@daniel_mac8",
+            "date": "Thu May 28 20:30:00 +0000 2026",
+            "metrics": {
+              "favorites": 4833,
+              "retweets": 340,
+              "views": "837265"
+            }
+          }
+        ]
+      },
+      "has_error": false
+    },
+    {
+      "step": 2,
+      "action": "tool_call",
+      "tool": "lookup",
+      "args": {
+        "query": "Claude Opus 4.8",
+        "topic": "news",
+        "timeframe": "week",
+        "max_results": 5
+      },
+      "result_preview": "Found 5 items: Introducing Claude Opus 4.8 - Anthropic",
+      "result_full": {
+        "tool": "web_search",
+        "query": "Claude Opus 4.8",
+        "topic": "news",
+        "timeframe": "week",
+        "items": [
+          {
+            "title": "Introducing Claude Opus 4.8 - Anthropic",
+            "url": "https://www.anthropic.com/news/claude-opus-4-8",
+            "source": "anthropic.com",
+            "summary": "# Introducing Claude Opus 4.8. We’re upgrading Claude Opus to a new version: Claude Opus 4.8. It builds on Opus 4.7 with improvements across benchmarks, and is a more effective collaborator. It’s available today for the same price. Users on claude.ai now have control over the amount of effort Claude puts into a task. And fast mode for Opus 4.8—where the model can work at 2.5× the speed—is now three times cheaper than it was for previous models. The table below shows how Opus 4.8 compares to its predecessor and to other models on tests of coding, agentic skills, reasoning, and practical knowledge work tasks. Early testers have found Claude Opus 4.8 to be more reliable and sharper in its judgement when it’s performing agentic tasks. > On our Super-Agent benchmark, Claude Opus 4.8 is the only model to complete every case end-to-end, beating prior Opus models and GPT-5.5 at parity on cost.",
+            "score": 0.9075175
+          },
+          {
+            "title": "Anthropic Says a Mythos-Class AI Model Will Be Available Soon - CNET",
+            "url": "https://www.cnet.com/tech/services-and-software/anthropic-claude-opus-4-8-release-mythos-class-ai-model-soon/",
+            "source": "cnet.com",
+            "summary": "# Anthropic Says a Mythos-Class AI Model Will Be Available Soon. The new Claude Opus 4.8 is a \"modest but tangible improvement,\" but a Mythos model you can use may be just weeks away. Anthropic's most capable generative AI model is still in the hands of a select few organizations and cybersecurity professionals, but the most powerful Claude model you can use now is getting an upgrade. Claude Opus 4.8\"), released Thursday, is a \"modest but tangible improvement\" over Opus 4.7, Anthropic said in its announcement blog post. But the company also said it is making significant progress on producing a version of its Claude Mythos Preview model that it's willing to release to the public. Right now, it has restricted access to Mythos to a consortium of partners as part of what it called Project Glasswing\"), explaining that the model's cybersecurity capabilities were advanced enough to warrant giving cybersecurity experts and major tech companies some lead time to patch flaws found by the model.",
+            "score": 0.8851659
+          },
+          {
+            "title": "Claude’s new model is more ‘honest’ when it messes up - The Verge",
+            "url": "https://www.theverge.com/ai-artificial-intelligence/939094/anthropic-claude-4-8-opus-honesty-effort",
+            "source": "theverge.com",
+            "summary": "# Claude’s new model is more ‘honest’ when it messes up. Opus 4.8 is launching on Thursday. Anthropic is releasing Claude Opus 4.8 on Thursday, and the company is touting the model’s “honesty.”. The AI lab claims that early testers have found that Opus 4.8 “is more likely to flag uncertainties about its work and less likely to make unsupported claims.” In the company’s evaluations, Opus 4.8 is “around 4x less likely than its predecessor to allow flaws in code it’s written to pass unremarked.”. In addition to the honesty improvements, with Opus 4.8, users can direct the amount of effort Claude puts into a task. Anthropic is also launching a feature called “dynamic workflows” in research preview, which the company says will let Claude “take on even bigger tasks.” With dynamic workflows, “Claude can plan the work and then run hundreds of parallel subagents in a single session (and with Opus 4.8, the agents can run for even longer).",
+            "score": 0.8742601
+          },
+          {
+            "title": "Anthropic Debuts Claude Opus 4.8, Teases Upcoming Launch of ‘Mythos-Class Models’ - Gizmodo",
+            "url": "https://gizmodo.com/anthropic-debuts-claude-opus-4-8-teases-upcoming-launch-of-mythos-class-models-2000764742",
+            "source": "gizmodo.com",
+            "summary": "# Anthropic Debuts Claude Opus 4.8, Teases Upcoming Launch of ‘Mythos-Class Models’. The latest version of Claude specializes in catching its own mistakes and pointing them out to users. On Thursday, Anthropic launched Claude Opus 4.8, the latest and most advanced version of its flagship AI model. According to a company blog post, Opus 4.8 specializes in catching its own mistakes and flagging them to users: “a general problem with AI models is that they sometimes jump to conclusions, confidently claiming to have made progress in their work despite the evidence being thin,” the company wrote. In addition to the new model, Anthropic also announced the launch of “dynamic workflows,” a new feature now available as a research preview, which allows Claude to handle more complex coding tasks by deploying hundreds of subagents that can work in parallel to one another.",
+            "score": 0.87113565
+          },
+          {
+            "title": "Anthropic releases new model, Opus 4.8 - Axios",
+            "url": "https://www.axios.com/2026/05/28/anthropic-opus-release-mythos",
+            "source": "axios.com",
+            "summary": "# Anthropic releases new model, Opus 4.8. Anthropic released Claude Opus 4.8 Thursday, an upgrade to its flagship AI model with better coding and knowledge work skills, all for the same price as its prior version. **Why it matters:** The new model still lags the performance of Mythos, Anthropic's most advanced, but the company says Mythos-class models are expected \"in the coming weeks.\". **Driving the news:** Anthropic said Opus 4.8 outperformed competitors on a number of key benchmarks, including agentic coding, reasoning, financial analysis and knowledge work. **Zoom in:** Opus 4.8 scored well on \"prosocial\" traits like supporting user autonomy and acting in the user's best interest, achieving a similar level to Mythos, Anthropic's most powerful model, the company said. * A Mythos-class model should be available to all customers \"in the coming weeks\" following the development of stronger safeguards, according to Anthropic.",
+            "score": 0.86713725
+          }
+        ]
+      },
+      "has_error": false
+    },
+    {
+      "step": 3,
+      "action": "tool_call",
+      "tool": "lookup",
+      "args": {
+        "query": "Tesla Model 2 2026",
+        "topic": "news",
+        "timeframe": "week",
+        "max_results": 5
+      },
+      "result_preview": "Found 5 items: Inside the 2026 Tesla Model 3 Standard: Full Interior Photo Gallery - Car and Dr",
+      "result_full": {
+        "tool": "web_search",
+        "query": "Tesla Model 2 2026",
+        "topic": "news",
+        "timeframe": "week",
+        "items": [
+          {
+            "title": "Inside the 2026 Tesla Model 3 Standard: Full Interior Photo Gallery - Car and Driver",
+            "url": "https://www.caranddriver.com/photos/g71412855/2026-tesla-model-3-standard-test-interior-gallery/",
+            "source": "caranddriver.com",
+            "summary": "Read the Full Review | See Exterior Photos. The Tesla Model 3 Standard ditches some of the Premium's accouterments in order to drop the price. 3. View Interior Photos of the 2026 Tesla Model 3 Standard. See the interior of the 2026 Tesla Model 3 Standard from every angle. Photography By Marc Urbano, Greg Pajo. Marc Urbano|Car and Driver. Greg Pajo|Car and Driver. Keep going to check out more pictures of the Tesla Model 3 Standard's interior. ## Photos. 2026 Tesla Model 3 Standard Exterior PhotosView Interior Photos of the 2026 Lexus ES HybridView Exterior Photos of the 2026 Lexus ES HybridView Interior Photos of the 2026 Lexus ES EV. View Exterior Photos of the 2026 Lexus ES EV2027 Mercedes-AMG GLC53 Exterior Photos2027 Mercedes-AMG GLC53 Interior Photos2026 Porsche Cayenne Electric Coupe Interior Pics. 2026 Porsche Cayenne Electric Coupe Exterior PhotosView Photos of the 1992 Dodge Viper RT/10Get a Good Look at 2027 Ferrari Luce's ExteriorSee Inside the 2027 Ferrari Luce: Photo Gallery.",
+            "score": 0.43784812
+          },
+          {
+            "title": "Tesla VP says Model S and X may be dead, but not buried: 'Never say never' - Business Insider",
+            "url": "https://www.businessinsider.com/tesla-model-s-model-x-revival-lars-moravy-2026-5",
+            "source": "businessinsider.com",
+            "summary": "# Tesla VP says Model S and X may be dead, but not buried: 'Never say never'. Could Tesla's recently discontinued electric cars — the Model S and Model X — eventually join the trend? Lars Moravy, Tesla's vice president of vehicle engineering, left the door open for the luxury sedan and SUV model revivals in an interview with the \"Ride the Lightning\" podcast released this weekend. \"It was just like: now is not the right time to keep this one going,\" he said about the decision to ax the cars. To be clear, Moravy did not say Tesla is actively working on a new Model S or Model X — but he also did not rule it out. When asked directly if the Model S and Model X could make a comeback, he said the vehicles \"have done a great job for us in what they needed to do.\". Look out for an alert in your inbox the next time a new story is published!",
+            "score": 0.34092444
+          },
+          {
+            "title": "Take a Closer Look at the 1993 Volvo 850GLT (Photo Gallery) - Car and Driver",
+            "url": "https://www.caranddriver.com/photos/g71410980/1993-volvo-850glt-archive-test-gallery/",
+            "source": "caranddriver.com",
+            "summary": "It might not look all that different from other Volvos, but the transverse-mounted inline-five under the hood proves that there's more to the 850GLT than meets the eye. * WHAT’S MY CAR WORTH? 3. View Photos of the 1993 Volvo 850GLT. See the interior and exterior of the 1993 Volvo 850GLT from every angle. ### For Sale Near You. See all results for near l5k 1m8. ## Photos. 2026 Tesla Model 3 Standard Exterior Photos2026 Tesla Model 3 Standard Interior PhotosView Interior Photos of the 2026 Lexus ES HybridView Exterior Photos of the 2026 Lexus ES Hybrid. View Interior Photos of the 2026 Lexus ES EVView Exterior Photos of the 2026 Lexus ES EV2027 Mercedes-AMG GLC53 Exterior Photos2027 Mercedes-AMG GLC53 Interior Photos. 2026 Porsche Cayenne Electric Coupe Interior Pics2026 Porsche Cayenne Electric Coupe Exterior PhotosView Photos of the 1992 Dodge Viper RT/10Get a Good Look at 2027 Ferrari Luce's Exterior.",
+            "score": 0.31078902
+          },
+          {
+            "title": "Best new electric cars and plug-in hybrids, according to Consumer Reports - qz.com",
+            "url": "https://qz.com/best-new-electric-cars-consumer-reports",
+            "source": "qz.com",
+            "summary": "Best new electric cars and plug-in hybrids, according to Consumer Reports. The best new EVs and plug-in hybrids arriving soon: Consumer Reports. Consumer Reports assessed upcoming EVs and hybrids on range and price to find the best. More new EVs and plug-in hybrids are entering the market than at any point in automotive history, covering segments from bare-bones pickups to three-row family SUVs. Tax credit changes and new tariffs have unsettled the EV pipeline, but automakers are pressing ahead with models that push further on range, charging speed, and cabin technology. Starting at $61,500, the 2027 iX3 rides on a new platform engineered specifically for electric vehicles, with a BMW-estimated 434 miles of driving range that places it among the highest-range EVs in production. A second version with a range slightly over 300 miles goes on sale in early 2027, and the initial iX3 arrives in mid-2026.",
+            "score": 0.2658744
+          },
+          {
+            "title": "A Photo Tour of the 2001 Performance Convertible Comparison Test - Car and Driver",
+            "url": "https://www.caranddriver.com/photos/g71432358/2001-bmw-m-roadster-chevrolet-corvette-mercedes-benz-slk32-amg-porsche-boxster-s-roadster-comparison-test-gallery/",
+            "source": "caranddriver.com",
+            "summary": "With a host of revisions across the board, Chevrolet finally enters the sporty-convertible comparison against three Teutonic stalwarts, all of whom have a pretty good shot at winning. * WHAT’S MY CAR WORTH? 3. View Photos of the 2001 Performance Convertible Comparison Test. See the interior and exterior of the 2001 BMW M Roadster, Mercedes-Benz SLK32 AMG, Porsche Boxster S and Chevrolet Corvette from every angle. Aaron Kiley|Car and Driver. ## Photos. 2025 Porsche 911 Carrera 4 GTS Cabriolet Exterior Photos2025 Porsche 911 Carrera 4 GTS Cabriolet Interior PhotosView Photos of the 1993 Volvo 850GLT2026 Tesla Model 3 Standard Exterior Photos. 2026 Tesla Model 3 Standard Interior PhotosView Interior Photos of the 2026 Lexus ES HybridView Exterior Photos of the 2026 Lexus ES HybridView Interior Photos of the 2026 Lexus ES EV. View Exterior Photos of the 2026 Lexus ES EV2027 Mercedes-AMG GLC53 Exterior Photos2027 Mercedes-AMG GLC53 Interior Photos2026 Porsche Cayenne Electric Coupe Interior Pics.",
+            "score": 0.2626153
+          }
+        ]
+      },
+      "has_error": false
+    },
+    {
+      "step": 4,
+      "action": "tool_call",
+      "tool": "format",
+      "args": {
+        "items": [
+          {
+            "title": "Claude Opus 4.8 - Anthropic's Latest AI Model",
+            "summary": "Anthropic released Claude Opus 4.8, an upgrade to its flagship AI model with better coding, agentic skills, reasoning, and knowledge work tasks. It's more \"honest\" - flagging uncertainties and unsupported claims. Features dynamic workflows with hundreds of parallel subagents. Available for same price, with fast mode 3x cheaper.",
+            "url": "https://www.anthropic.com/news/claude-opus-4-8",
+            "source": "Anthropic"
+          },
+          {
+            "title": "Tesla Model 2 Pre-Orders Open",
+            "summary": "Tesla opened pre-orders for the 2026 Model 2 priced at $15,990, sparking viral discussion on Twitter. The compact EV is being called a disruptive car launch.",
+            "url": "https://x.com/teslacarsonly/status/2061024073191194707",
+            "source": "@teslacarsonly"
+          },
+          {
+            "title": "Action Model - Community-Owned AI",
+            "summary": "Action Model is a community-owned AI model with 420k+ people committed to building a fairer AI future. Aims to democratize AI ownership beyond Big Tech.",
+            "url": "https://x.com/ActionModelAI/status/2061731486760341889",
+            "source": "@ActionModelAI"
+          }
+        ],
+        "template": "sections",
+        "headline": "Top Models Trending on Twitter"
+      },
+      "result_preview": "# Top Models Trending on Twitter\n\n## Tổng hợp\n- Anthropic released Claude Opus 4.8, an upgrade to its flagship AI model with better coding, agentic sk...",
+      "result_full": {
+        "tool": "render_digest",
+        "template": "sections",
+        "markdown": "# Top Models Trending on Twitter\n\n## Tổng hợp\n- Anthropic released Claude Opus 4.8, an upgrade to its flagship AI model with better coding, agentic skills, reasoning, and knowledge work tasks. It's more \"honest\" - flagging uncertainties and unsupported claims. Features dynamic workflows with hundreds of parallel subagents. ... - [Anthropic](https://www.anthropic.com/news/claude-opus-4-8)\n- Tesla opened pre-orders for the 2026 Model 2 priced at $15,990, sparking viral discussion on Twitter. The compact EV is being called a disruptive car launch. - [@teslacarsonly](https://x.com/teslacarsonly/status/2061024073191194707)\n- Action Model is a community-owned AI model with 420k+ people committed to building a fairer AI future. Aims to democratize AI ownership beyond Big Tech. - [@ActionModelAI](https://x.com/ActionModelAI/status/2061731486760341889)\n",
+        "item_count": 3
+      },
+      "has_error": false
+    }
+  ]
+}

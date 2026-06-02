@@ -1,0 +1,8 @@
+{
+  "timestamp": "2026-06-02T16:26:01",
+  "user_query": "Bạn đăng được twitter không ?",
+  "model_response": "Xin lỗi, mình chỉ hỗ trợ **tìm kiếm tin tức, nghiên cứu và mạng xã hội** (đọc, tìm kiếm, phân tích). Mình **không có khả năng đăng bài** lên Twitter hay bất kỳ nền tảng nào khác.\n\nNếu bạn cần:\n- **Đọc tweet** của ai đó → Mình hỗ trợ được\n- **Tìm kiếm tweet** theo chủ đề → Mình hỗ trợ được\n- **Tin tức, báo cáo, nghiên cứu** → Mình hỗ trợ được\n\nBạn cần mình giúp gì về tìm kiếm hay nghiên cứu không?",
+  "total_rounds": 1,
+  "total_tool_calls": 0,
+  "steps": []
+}

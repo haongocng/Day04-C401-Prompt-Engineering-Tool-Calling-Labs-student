@@ -1,0 +1,8 @@
+{
+  "timestamp": "2026-06-02T16:26:41",
+  "user_query": "Bạn đăng được twitter không ?",
+  "model_response": "Không, mình không có khả năng **đăng tweet lên Twitter**. \n\nMình chỉ có thể **đọc** tweet từ Twitter thông qua:\n- **`timeline`** – xem tweet gần đây của một tài khoản cụ thể\n- **`social_search`** – tìm kiếm tweet theo từ khóa/chủ đề\n\nNgoài ra, mình có thể **đăng lên Telegram** nếu bạn cần.\n\nBạn cần mình hỗ trợ gì về đọc tweet hoặc tìm kiếm thông tin không?",
+  "total_rounds": 1,
+  "total_tool_calls": 0,
+  "steps": []
+}

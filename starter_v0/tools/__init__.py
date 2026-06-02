@@ -15,7 +15,7 @@ from .fetch.tool import read_url
 from .format.tool import render_digest
 from .policy.tool import search_company_policy
 from .social_search.tool import search_tweets
-from .send.tool import send_telegram
+from .send.tool import send_telegram, register_contact, get_bot_info
 from .lookup.tool import web_search
 from .summarize.tool import summarize_text
 from .translate.tool import translate_text
@@ -38,6 +38,8 @@ TOOL_FUNCTIONS = {
     "translate": translate_text,
     "extract_links": extract_links,
     "send": send_telegram,
+    "register_contact": register_contact,
+    "get_bot_info": get_bot_info,
     "policy": search_company_policy,
     "papers": arxiv_search,
     "paper_text": get_arxiv_paper_text,

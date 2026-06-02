@@ -1,0 +1,27 @@
+{
+  "timestamp": "2026-06-02T16:27:23",
+  "user_query": "gửi cho mình nội dung \"hello\"",
+  "model_response": "Bạn có chắc muốn gửi nội dung \"hello\" lên Telegram không?",
+  "total_rounds": 1,
+  "total_tool_calls": 1,
+  "steps": [
+    {
+      "step": 1,
+      "action": "tool_call",
+      "tool": "clarify",
+      "args": {
+        "question": "Bạn có chắc muốn gửi nội dung \"hello\" lên Telegram không?",
+        "response_type": "yes_no"
+      },
+      "result_preview": "Waiting: Bạn có chắc muốn gửi nội dung \"hello\" lên Telegram không?",
+      "result_full": {
+        "tool": "ask_user",
+        "question": "Bạn có chắc muốn gửi nội dung \"hello\" lên Telegram không?",
+        "response_type": "yes_no",
+        "options": [],
+        "awaiting_user": true
+      },
+      "has_error": false
+    }
+  ]
+}

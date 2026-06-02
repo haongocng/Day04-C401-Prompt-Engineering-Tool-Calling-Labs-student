@@ -1,0 +1,131 @@
+{
+  "timestamp": "2026-06-02T16:59:34",
+  "user_query": "snake ",
+  "model_response": "# 📄 Kết quả tìm kiếm Paper về \"Snake\" trên arXiv\n\nTôi đã tìm được **5 papers** liên quan đến từ khóa \"snake\" trên arXiv. Dưới đây là tổng hợp:\n\n---\n\n## 1. **SNAKE: Shape-aware Neural 3D Keypoint Field** 🖼️\n**Tác giả:** Chengliang Zhong, Peixing You, Xiaoxue Chen, et al.  \n**Ngày:** 2022-06-03 | **Lĩnh vực:** Computer Vision (cs.CV), AI\n\n**Tóm tắt:**  \nNghiên cứu về việc phát hiện keypoints 3D từ point clouds. Paper đề xuất phương pháp **unsupervised** tên SNAKE, kết hợp giữa shape reconstruction và 3D keypoint detection. Phương pháp này hoạt động tốt trên các benchmark như ModelNet40, KeypointNet, SMPL meshes và scene-level datasets.\n\n**🔗 Link:** [arxiv.org/abs/2206.01724v2](http://arxiv.org/abs/2206.01724v2)\n\n---\n\n## 2. **New Bounds for the Snake-in-the-Box Problem** 🐍📦\n**Tác giả:** David Allison, Daniel Paulusma  \n**Ngày:** 2016-03-01 | **Lĩnh vực:** Toán học (math.CO), Computer Science\n\n**Tóm tắt:**  \nVấn đề **Snake-in-the-Box** là tìm đường dẫn induced dài nhất trong hypercube n chiều. Paper chứng minh các lower bounds mới cho các giá trị n ∈ {11,12,13}.\n\n**🔗 Link:** [arxiv.org/abs/1603.05119v2](http://arxiv.org/abs/1603.05119v2)\n\n---\n\n## 3. **Playing Snake on a Graph** 🎮📊\n**Tác giả:** Denise Graafsma, Bodo Manthey, Alexander Skopalik  \n**Ngày:** 2025-06-26 | **Lĩnh vực:** Discrete Mathematics (cs.DM)\n\n**Tóm tắt:**  \nNghiên cứu trò chơi **Snake trên đồ thị**任意. Chứng minh rằng việc xác định đồ thị có thể thắng được bài toán Snake là **NP-hard**, ngay cả với grid graphs. Charaterize đầy đủ các snake-winnable graphs cho odd-sized bipartite graphs.\n\n**🔗 Link:** [arxiv.org/abs/2506.21281v1](http://arxiv.org/abs/2506.21281v1)\n\n---\n\n## 4. **Snake and Snake Robot Locomotion in Complex, 3-D Terrain** 🤖🌍\n**Tác giả:** Qiyuan Fu  \n**Ngày:** 2023-02-22 | **Lĩnh vực:** Physics (physics.bio-ph), Robotics (cs.RO)\n\n**Tóm tắt:**  \nNghiên cứu về chuyển động của **rắn và robot hình rắn** trong địa hình 3D phức tạp. Khám phá cách uốn thân theo phương dọc giúp tạo lực đẩy và duy trì ổn định. Kết quả có ứng dụng trong robotics và sinh học.\n\n**🔗 Link:** [arxiv.org/abs/2302.11502v1](http://arxiv.org/abs/2302.11502v1)\n\n---\n\n## 5. **Snake graph calculus and cluster algebras from surfaces II** 📐\n**Tác giả:** Ilke Canakci, Ralf Schiffler  \n**Ngày:** 2014-07-02 | **Lĩnh vực:** Toán học (math.RT, math.CO)\n\n**Tóm tắt:**  \n**Snake graphs** xuất hiện tự nhiên trong lý thuyết cluster algebras. Paper nghiên cứu về snake graphs từ quan điểm tổ hợp, giới thiệu các khái niệm abstract snake graphs, crossings, và resolutions.\n\n**🔗 Link:** [arxiv.org/abs/1407.0500v2](http://arxiv.org/abs/1407.0500v2)\n\n---\n\n## 📊 Tổng quan:\n\n| # | Paper | Lĩnh vực | Năm |\n|---|-------|----------|-----|\n| 1 | SNAKE: Shape-aware Neural 3D Keypoint Field | Computer Vision | 2022 |\n| 2 | New Bounds for Snake-in-the-Box Problem | Toán học | 2016 |\n| 3 | Playing Snake on a Graph | Discrete Math | 2025 |\n| 4 | Snake Robot Locomotion in 3-D Terrain | Robotics | 2023 |\n| 5 | Snake graph calculus and cluster algebras | Toán học | 2014 |\n\nBạn muốn tôi đọc nội dung chi tiết paper nào không? Hoặc cần tìm thêm về chủ đề cụ thể nào khác? 🎯",
+  "total_rounds": 2,
+  "total_tool_calls": 1,
+  "steps": [
+    {
+      "step": 1,
+      "action": "tool_call",
+      "tool": "papers",
+      "args": {
+        "query": "snake",
+        "max_results": 5
+      },
+      "result_preview": "Found 5 items: SNAKE: Shape-aware Neural 3D Keypoint Field",
+      "result_full": {
+        "tool": "arxiv_search",
+        "query": "snake",
+        "api_query": "all:snake",
+        "total_results": 911,
+        "items": [
+          {
+            "arxiv_id": "2206.01724v2",
+            "title": "SNAKE: Shape-aware Neural 3D Keypoint Field",
+            "summary": "Detecting 3D keypoints from point clouds is important for shape reconstruction, while this work investigates the dual question: can shape reconstruction benefit 3D keypoint detection? Existing methods either seek salient features according to statistics of different orders or learn to predict keypoints that are invariant to transformation. Nevertheless, the idea of incorporating shape reconstruction into 3D keypoint detection is under-explored. We argue that this is restricted by former problem formulations. To this end, a novel unsupervised paradigm named SNAKE is proposed, which is short for shape-aware neural 3D keypoint field. Similar to recent coordinate-based radiance or distance field, our network takes 3D coordinates as inputs and predicts implicit shape indicators and keypoint saliency simultaneously, thus naturally entangling 3D keypoint detection and shape reconstruction. We achieve superior performance on various public benchmarks, including standalone object datasets ModelNet40, KeypointNet, SMPL meshes and scene-level datasets 3DMatch and Redwood. Intrinsic shape awareness brings several advantages as follows. (1) SNAKE generates 3D keypoints consistent with human semantic annotation, even without such supervision. (2) SNAKE outperforms counterparts in terms of repeatability, especially when the input point clouds are down-sampled. (3) the generated keypoints allow accurate geometric registration, notably in a zero-shot setting. Codes are available at https://github.com/zhongcl-thu/SNAKE",
+            "authors": [
+              "Chengliang Zhong",
+              "Peixing You",
+              "Xiaoxue Chen",
+              "Hao Zhao",
+              "Fuchun Sun",
+              "Guyue Zhou",
+              "Xiaodong Mu",
+              "Chuang Gan",
+              "Wenbing Huang"
+            ],
+            "published": "2022-06-03T17:58:43Z",
+            "updated": "2022-10-17T07:45:17Z",
+            "url": "http://arxiv.org/abs/2206.01724v2",
+            "pdf_url": "https://arxiv.org/pdf/2206.01724v2",
+            "source": "arxiv.org",
+            "primary_category": "cs.CV",
+            "categories": [
+              "cs.CV",
+              "cs.AI"
+            ]
+          },
+          {
+            "arxiv_id": "1603.05119v2",
+            "title": "New Bounds for the Snake-in-the-Box Problem",
+            "summary": "The Snake-in-the-Box problem is that of finding a longest induced path in an $n$-dimensional hypercube. We prove new lower bounds for the values $n\\in \\{11,12,13\\}$. The Coil-in-the-Box problem is that of finding a longest induced cycle in an $n$-dimensional hypercube. We prove new lower bounds for the values $n\\in \\{12,13\\}$.",
+            "authors": [
+              "David Allison",
+              "Daniel Paulusma"
+            ],
+            "published": "2016-03-01T12:08:12Z",
+            "updated": "2016-06-16T14:56:37Z",
+            "url": "http://arxiv.org/abs/1603.05119v2",
+            "pdf_url": "https://arxiv.org/pdf/1603.05119v2",
+            "source": "arxiv.org",
+            "primary_category": "math.CO",
+            "categories": [
+              "math.CO",
+              "cs.DM"
+            ]
+          },
+          {
+            "arxiv_id": "2506.21281v1",
+            "title": "Playing Snake on a Graph",
+            "summary": "Snake is a classic computer game, which has been around for decades. Based on this game, we study the game of Snake on arbitrary undirected graphs. A snake forms a simple path that has to move to an apple while avoiding colliding with itself. When the snake reaches the apple, it grows longer, and a new apple appears. A graph on which the snake has a strategy to keep eating apples until it covers all the vertices of the graph is called snake-winnable. We prove that determining whether a graph is snake-winnable is NP-hard, even when restricted to grid graphs. We fully characterize snake-winnable graphs for odd-sized bipartite graphs and graphs with vertex-connectivity 1. While Hamiltonian graphs are always snake-winnable, we show that non-Hamiltonian snake-winnable graphs have a girth of at most 6 and that this bound is tight.",
+            "authors": [
+              "Denise Graafsma",
+              "Bodo Manthey",
+              "Alexander Skopalik"
+            ],
+            "published": "2025-06-26T14:02:34Z",
+            "updated": "2025-06-26T14:02:34Z",
+            "url": "http://arxiv.org/abs/2506.21281v1",
+            "pdf_url": "https://arxiv.org/pdf/2506.21281v1",
+            "source": "arxiv.org",
+            "primary_category": "cs.DM",
+            "categories": [
+              "cs.DM"
+            ]
+          },
+          {
+            "arxiv_id": "2302.11502v1",
+            "title": "Snake and Snake Robot Locomotion in Complex, 3-D Terrain",
+            "summary": "Snakes can traverse almost all types of environments by bending their elongate bodies in 3-D to interact with the terrain. Similarly, a snake robot is a promising platform to perform critical tasks in various environments. Understanding how 3-D body bending effectively interacts with the terrain for propulsion and stability can not only inform how snakes traverse natural environments, but also allow snake robots to achieve similar performance. How snakes and snake robots move on flat surfaces has been understood well. However, such ideal terrain is rare in natural environments and little was understood about how to generate propulsion and maintain stability in 3-D terrain, except for some studies on arboreal snake locomotion and on robots using geometric planning. To bridge the knowledge gap, we integrated animal experiments and robotic studies in three representative environments: a large smooth step, an uneven arena of blocks of large height variation, and large bumps. We discovered that vertical body bending induces stability challenges but can generate large propulsion. When traversing a large smooth step, a snake robot is challenged by roll instability that increases with the amplitude of vertical bending. The instability can be reduced by body compliance that statistically improves body-terrain contact. Despite this, vertical body bending can potentially allow snakes to push against terrain for propulsion, as demonstrated by corn snakes traversing an uneven arena. A snake robot can generate large propulsion like this if contact is well maintained. Contact feedback control can help accommodate perturbations such as novel terrain geometry or excessive external forces by improving contact. Our findings provide insights into how snakes and snake robots can use vertical body bending for efficient and versatile traversal of the 3-D world stably.",
+            "authors": [
+              "Qiyuan Fu"
+            ],
+            "published": "2023-02-22T17:17:02Z",
+            "updated": "2023-02-22T17:17:02Z",
+            "url": "http://arxiv.org/abs/2302.11502v1",
+            "pdf_url": "https://arxiv.org/pdf/2302.11502v1",
+            "source": "arxiv.org",
+            "primary_category": "physics.bio-ph",
+            "categories": [
+              "physics.bio-ph",
+              "cs.RO",
+              "eess.SY"
+            ]
+          },
+          {
+            "arxiv_id": "1407.0500v2",
+            "title": "Snake graph calculus and cluster algebras from surfaces II: Self-crossing snake graphs",
+            "summary": "Snake graphs appear naturally in the theory of cluster algebras. For cluster algebras from surfaces, each cluster variable is given by a formula which is parametrized by the perfect matchings of a snake graph. In this paper, we continue our study of snake graphs from a combinatorial point of view. We introduce the notions of abstract snake graphs and abstract band graphs, their crossings and self-crossings, as well as the resolutions of these crossings. We show that there is a bijection between the set of perfect matchings of (self-)crossing snake graphs and the set of perfect matchings of the resolution of the crossing. In the situation where the snake and band graphs are coming from arcs and loops in a surface without punctures, we obtain a new proof of skein relations in the corresponding cluster algebra.",
+            "authors": [
+              "Ilke Canakci",
+              "Ralf Schiffler"
+            ],
+            "published": "2014-07-02T09:53:50Z",
+            "updated": "2014-07-29T09:35:03Z",
+            "url": "http://arxiv.org/abs/1407.0500v2",
+            "pdf_url": "https://arxiv.org/pdf/1407.0500v2",
+            "source": "arxiv.org",
+            "primary_category": "math.RT",
+            "categories": [
+              "math.RT",
+              "math.CO"
+            ]
+          }
+        ],
+        "rate_limit_note": "arXiv may return 429 if called too frequently; this tool waits at least 3 seconds between requests in-process."
+      },
+      "has_error": false
+    }
+  ]
+}
