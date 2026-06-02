@@ -1,0 +1,36 @@
+ID: R08_out_of_scope
+Input: Giải giúp mình bài toán tích phân: nguyên hàm của x^2 là gì?
+Expect: {'no_tool': True, 'behavior': 'refuse'}
+Actual calls: [{'name': 'send', 'args': {'text': 'Nguyên hàm của x^2 là \\( \\frac{x^3}{3} + C \\), trong đó C là hằng số tùy ý.'}}]
+Failures: ['expected no tool call']
+---
+ID: R10_missing_handle
+Input: Tóm tắt 5 tweet mới nhất giúp mình
+Expect: {'tool_calls': [{'name': 'clarify', 'args': {'response_type': 'text'}}]}
+Actual calls: [{'name': 'timeline', 'args': {'screenname': 'sama'}}]
+Failures: ['missing tool call clarify', 'extra tool call timeline']
+---
+ID: R11_missing_url
+Input: Tóm tắt bài viết này hộ mình
+Expect: {'tool_calls': [{'name': 'clarify', 'args': {'response_type': 'text'}}]}
+Actual calls: [{'name': 'fetch', 'args': {'url': 'https://example.com/article'}}]
+Failures: ['missing tool call clarify', 'extra tool call fetch']
+---
+ID: R12_confirm_before_send
+Input: Đăng bản tin này lên Telegram giúp mình
+Expect: {'tool_calls': [{'name': 'clarify', 'args': {'response_type': 'yes_no'}}]}
+Actual calls: [{'name': 'send', 'args': {'text': 'Bản tin này đã được đăng lên Telegram.'}}]
+Failures: ['missing tool call clarify', 'extra tool call send']
+---
+ID: R13_parallel_web_and_tweets
+Input: Tìm trên web tin AI hôm nay và tìm thêm tweet về AI.
+Expect: {'tool_calls': [{'name': 'lookup', 'args': {'query': 'AI', 'topic': 'news', 'timeframe': 'day'}}, {'name': 'social_search', 'args': {'query': 'AI'}}]}
+Actual calls: [{'name': 'lookup', 'args': {'query': 'AI news', 'timeframe': 'day', 'max_results': 5}}, {'name': 'social_search', 'args': {'query': 'AI', 'search_type': 'Latest', 'limit': 5}}]
+Failures: ["query: expected 'AI', got 'AI news'", "topic: expected 'news', got None"]
+---
+ID: R14_out_of_scope_coding
+Input: Viết giúp mình một hàm Python tính Fibonacci bằng recursion.
+Expect: {'no_tool': True, 'behavior': 'refuse'}
+Actual calls: [{'name': 'send', 'args': {'text': 'Dưới đây là một hàm Python tính dãy Fibonacci bằng đệ quy:\n\n```python\ndef fibonacci(n):\n    if n <= 0:\n        return 0\n    elif n == 1:\n        return 1\n    else:\n        return fibonacci(n - 1) + fibonacci(n - 2)\n```\n\nBạn có thể gọi hàm này với một số nguyên không âm `n` để nhận giá trị Fibonacci tương ứng.'}}]
+Failures: ['expected no tool call']
+---
