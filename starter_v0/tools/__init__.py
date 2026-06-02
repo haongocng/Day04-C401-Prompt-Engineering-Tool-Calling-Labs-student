@@ -17,6 +17,7 @@ from .policy.tool import search_company_policy
 from .social_search.tool import search_tweets
 from .send.tool import send_telegram
 from .lookup.tool import web_search
+from .weather.tool import get_weather
 from .wikipedia_search.tool import search_wikipedia
 
 
@@ -32,6 +33,7 @@ TOOL_FUNCTIONS = {
     "lookup": web_search,
     "fetch": read_url,
     "format": render_digest,
+    "weather": get_weather,
     "send": send_telegram,
     "policy": search_company_policy,
     "papers": arxiv_search,

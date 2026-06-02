@@ -48,6 +48,15 @@ tools:
         max_results: {type: integer, default: 5, description: "Số kết quả"}
       required: [query]
 
+  - name: weather
+    description: "Tìm thời tiết hiện tại và dự báo ngắn hạn cho một địa điểm."
+    parameters:
+      type: object
+      properties:
+        location: {type: string, default: "", description: "Tên nơi cần xem thời tiết"}
+        days: {type: integer, default: 1, description: "Số ngày dự báo"}
+      required: [location]
+
   - name: fetch
     description: "Lấy nội dung từ một địa chỉ."
     parameters:
