@@ -1,0 +1,164 @@
+{
+  "transcript_id": "v0_openrouter_20260602T150044181596",
+  "version": "v0",
+  "artifact_version": "v0+peb1c8179815b+t6cdb53d5d7b8",
+  "prompt_hash": "eb1c8179815bd79d34de7d326420bb99b3072e6e8ae96464c02d4411f905fc68",
+  "tools_hash": "6cdb53d5d7b8de80d60b298b1357f462cedbedfae261d5ba60b08ccc401687c5",
+  "provider": "openrouter",
+  "model": "openai/gpt-4o-mini",
+  "system_prompt": "D:\\PTH\\Work\\AI in Action\\Exercise\\B4\\Day04-C401-Prompt-Engineering-Tool-Calling-Labs-student\\starter_v0\\artifacts\\system_prompt.md",
+  "tools": "D:\\PTH\\Work\\AI in Action\\Exercise\\B4\\Day04-C401-Prompt-Engineering-Tool-Calling-Labs-student\\starter_v0\\artifacts\\tools.yaml",
+  "history_window": 5,
+  "max_tool_rounds": 4,
+  "created_at": "2026-06-02T15:00:44",
+  "updated_at": "2026-06-02T15:01:15",
+  "turns": [
+    {
+      "turn_index": 1,
+      "started_at": "2026-06-02T15:00:56",
+      "user": "tóm tắt bài báo https://arxiv.org/pdf/2408.03030",
+      "status": "answered",
+      "assistant_text": "**Summary of the Paper: Nighttime Pedestrian Detection Based on Fore-Background Contrast Learning**\n\n- The significance of background information is frequently overlooked in contemporary research concerning channel attention mechanisms. This study addresses the issue of suboptimal single-spectral nighttime pedestrian detection performance under low-light conditions by incorporating background information into the channel attention mechanism. By adopting a contrast learning approach, the authors propose the Fore-Background Contrast Attention (FBCA), which enhances the distinction between channels focusing on low-light pedestrian features and those focusing on background information. Experimental outcomes demonstrate that FBCA significantly outperforms existing methods in nighttime pedestrian detection, achieving state-of-the-art results on various datasets. The findings indicate that integrating background information into the channel attention mechanism effectively mitigates performance degradation caused by illumination factors in nighttime scenarios.\n\nYou can read the full paper [here](https://arxiv.org/abs/2408.03030).",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "paper_text",
+              "args": {
+                "arxiv_url": "https://arxiv.org/pdf/2408.03030"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "paper_text",
+              "args": {
+                "arxiv_url": "https://arxiv.org/pdf/2408.03030"
+              },
+              "result": {
+                "tool": "get_arxiv_paper_text",
+                "arxiv_id": "2408.03030",
+                "url": "https://arxiv.org/abs/2408.03030",
+                "pdf_url": "https://arxiv.org/pdf/2408.03030.pdf",
+                "pdf_path": "D:\\PTH\\Work\\AI in Action\\Exercise\\B4\\Day04-C401-Prompt-Engineering-Tool-Calling-Labs-student\\starter_v0\\arxiv_papers\\2408.03030.pdf",
+                "txt_path": "D:\\PTH\\Work\\AI in Action\\Exercise\\B4\\Day04-C401-Prompt-Engineering-Tool-Calling-Labs-student\\starter_v0\\arxiv_papers\\2408.03030.txt",
+                "page_count": 13,
+                "pages_read": 5,
+                "chars_returned": 8000,
+                "items": [
+                  {
+                    "title": "arXiv paper 2408.03030",
+                    "url": "https://arxiv.org/abs/2408.03030",
+                    "source": "arxiv.org",
+                    "summary": " \n \nAbstract \n \n The significance of background information is frequently \noverlooked in contemporary research concerning channel \nattention mechanisms. This study addresses the issue of \nsuboptimal single-spectral nighttime pedestrian detection \nperformance under low -light conditions by incorporating \nbackground information into the channel attention mecha-\nnism. Despite numerous studies focusing on the develop-\nment of efficient channel attention mechanis ms, the rele-\nvance of background information has been largely disre-\ngarded. By adopting a contrast learning approach, we reex-\namine channel attention with regard to pedestrian objects  \nand background information for nighttime pedestrian de-\ntection, resulting in  the proposed F ore-Background Con-\ntrast Attention (FBCA). FBCA possesses two primary at-\ntributes: (1) channel descriptors form remote dependencies \nwith global spatial feature information; (2) the integration \nof background information enhances the distinction be-\ntween channels concentrating on low -light pedestrian fea-\ntures and those focusing on background information. Con-\nsequently, the acquired channel descriptors exhibit a \nhigher semantic level and spatial accuracy. Experimental \noutcomes demonstrate that FBCA significantly outperforms \nexisting methods in single-spectral nighttime pedestrian de-\ntection, achieving state-of-the-art results on the NightOwls \nand TJU -DHD-pedestrian datasets. Furthermore, this \nmethodology also yields performance improvements for the \nmultispectral LLVIP dataset. These findings indicate that \nintegrating background information into the channel atten-\ntion mechanism effectively mitigates detector performance \ndegradation caused by illumination factors in nighttime \nscenarios. \n \nKeywords: Nighttime Pedestrian Detection; Channel At-\ntention Mechanism; Fore-Background Contrast Attention \n1. Introduction \nAccording to research conducted by psychologists and \nneuroscientists [1, 2], background information plays a cru-\ncial role in object  recognition processes. Pedestrian detec-\ntion is a longstanding challenge in computer vision, with \nnighttime pedestrian detection presenting even greater dif-\nficulties. Unlike daytime pedestrian detection, nighttime \npedestrian detection poses challenges due to insufficient \nnatural lighting and the presence of artificial lighting, lead-\ning to scenes characterized by uneven illumination, dim-\nness, extreme darkness, and other factors. These conditions \noften result in issues such as indistinct edges and details of \npedestrians, as well as low contrast between pedestrians and \nthe background. Consequently, accurately extracting and \ndistinguishing pedestrian features and contours becomes \nchallenging, ultimately compromising the detector's perfor-\nmance. Nonetheless, applications of nighttim e pedestrian \ndetection include video surveillance, assisted driving, and \nintelligent robotics. Although multispectral pedestrian de-\ntection techniques have achieved satisfactory results in \nthese scenarios, their implementation requires integrating \nexpensive sensors into specific devices. Accordingly, the \nstudy of single -spectral nighttime pedestrian detection us-\ning only RGB images is vital for research and practice in \nthis field. \nIn the deep learning era, rapid advancements in object \ndetection have led to numerous notable methods. These \nmethods can be classified as multispectral or single-spectral \nbased on their use of infrared images. Thermal imaging \ncameras can overcome some limitations of color cameras, \nwhich struggle to obtain useful information at nighttime, as \nthey are unaffected by lighting conditions. As a result, mul-\ntispectral methods employ color and thermal images as in-\nputs. Recently proposed nighttime pedestrian detection \nmethods, such as [3, 4, 5], utilize multimodal data. However, \nthe affordability and ease of data acquisition through visible \nlight cameras have led to the proposal of single -spectral \nnighttime pedestrian datasets, such as Night Owls [6] and \nTJU-DHD-pedestrian [7], which have facilitated progress \nin this area. TFAN [8] employs temporal information from \nthe dataset to tackle the occlusion issue in nighttime pedes-\ntrian detection. However, this approach is restricted to da-\ntasets containing temporal information, necessitating the \nprocessing of numerous consecutive frames and adversely \naffecting real -time performance. EGCL [9] addresses the \nappearance diversity challenge in nighttime pedestrian de-\ntection by constructing example dictionaries for compara-\ntive learning on training samples using feature \n \nNighttime Pedestrian Detection Based on Fore-Background Contrast Learning \n \nHe Yaoa, Yongjun Zhanga,*, Huachun Jiana, Li Zhanga, Ruzhong Chengb \n \naState Key Laboratory of Public Big Data, Institute for Artificial Intelligence, College of Computer Sci-\nence and Technology, Guizhou University, Guizhou, China \nbNorth China Institute of Science and Technology, Beijing, China \ngs.hyao21@gzu.edu.cn, zyj6667@126.com \n\n \n \ntransformations with datas ets. However, the size of these \ndictionaries significantly influences model performance \nand real-time capabilities. Notably, none of the aforemen-\ntioned methods consider the issue of suboptimal nighttime \npedestrian detector performance resulting from factors such \nas pedestrian detail loss and low contrast caused by low -\nlight conditions in nighttime settings. Our study tackles \nthese problems by incorporating an attention mechanism.\n Drawing inspiration from deep learning interpretability \ntechniques [10, 11, 12] and contrast learning concepts [ 9, \n13], we introduce a novel attention mechanism called Fore-\nBackground Contrast A ttention (FBCA). By utilizing the \nglobal spatial information of nighttime pedestrian features, \nFBCA maps the features into a pedestrian feature vector \nand a background information vector. It then enriches the \nsemantic information of low -light pedestrians through \nadaptive disparity contrast learning by calculating the vec-\ntor differences between the two vectors, thereby expanding \nthe disparity between the attention to low -light pedestrian \nfeature channels and background information channels in \nnighttime images. We develop a new feature fusion module, \nthe Fore-Background Cross Stage Partial Module (FBCsp \nmodule), based on FBCA, which facilitates multi-scale fea-\nture enhancement of low-illumination pedestrian features at \nnight while minimizing the influence of ba ckground infor-\nmation during fusion.  We design a new one -stage single-\nspectral network, the F ore-Background Contrast Network \n(FBCNet), whose low -illumination pedestrian features not \nonly exhibit a high degree of attention but also significantly \ndiffer from background information attention. This distinc-\ntion arises from two aspects: (1) FBCA considers back-\nground information, compressing it into a vector with the \nsame dimensionality as low -illumination pedestrian fea-\ntures. Our method adjusts both dimensions of low -illumi-\nnation pedestrian features and background information, ex-\npanding the difference in attention degree between them \nand yielding more spatially accurate learned representa-\ntions. (2) Unlike conventional channel attention mecha-\nnisms, our proposed FBCA  obtains nighttime pedestrian \nvectors and background vectors through activation map, al-\nlowing for more accurate semantic information while estab-\nlishing remote dependencies with global spatial feature in-\nformation. Addressing the challenging issue of accurat ely \nextracting and distinguishing features and contours of pe-\ndestrians at night, our proposed FBCNet considers the \nlearned fuzzy features as a fusion of two distinct types of \ninformation: pedestrian features, influenced by illumination \nand difficult to dis cern, and background information unre-\nlated to pedestrians. Subsequently, a pair of vectors is em-\nployed to represent the attention of fuzzy features towards \npedestria"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "format",
+              "args": {
+                "items": [
+                  {
+                    "title": "Nighttime Pedestrian Detection Based on Fore-Background Contrast Learning",
+                    "url": "https://arxiv.org/abs/2408.03030",
+                    "source": "arxiv.org",
+                    "summary": "The significance of background information is frequently overlooked in contemporary research concerning channel attention mechanisms. This study addresses the issue of suboptimal single-spectral nighttime pedestrian detection performance under low-light conditions by incorporating background information into the channel attention mechanism. By adopting a contrast learning approach, the authors propose the Fore-Background Contrast Attention (FBCA), which enhances the distinction between channels focusing on low-light pedestrian features and those focusing on background information. Experimental outcomes demonstrate that FBCA significantly outperforms existing methods in nighttime pedestrian detection, achieving state-of-the-art results on various datasets. The findings indicate that integrating background information into the channel attention mechanism effectively mitigates performance degradation caused by illumination factors in nighttime scenarios."
+                  }
+                ],
+                "template": "brief",
+                "headline": "Summary of the Paper: Nighttime Pedestrian Detection Based on Fore-Background Contrast Learning"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "format",
+              "args": {
+                "items": [
+                  {
+                    "title": "Nighttime Pedestrian Detection Based on Fore-Background Contrast Learning",
+                    "url": "https://arxiv.org/abs/2408.03030",
+                    "source": "arxiv.org",
+                    "summary": "The significance of background information is frequently overlooked in contemporary research concerning channel attention mechanisms. This study addresses the issue of suboptimal single-spectral nighttime pedestrian detection performance under low-light conditions by incorporating background information into the channel attention mechanism. By adopting a contrast learning approach, the authors propose the Fore-Background Contrast Attention (FBCA), which enhances the distinction between channels focusing on low-light pedestrian features and those focusing on background information. Experimental outcomes demonstrate that FBCA significantly outperforms existing methods in nighttime pedestrian detection, achieving state-of-the-art results on various datasets. The findings indicate that integrating background information into the channel attention mechanism effectively mitigates performance degradation caused by illumination factors in nighttime scenarios."
+                  }
+                ],
+                "template": "brief",
+                "headline": "Summary of the Paper: Nighttime Pedestrian Detection Based on Fore-Background Contrast Learning"
+              },
+              "result": {
+                "tool": "render_digest",
+                "template": "brief",
+                "markdown": "**Summary of the Paper: Nighttime Pedestrian Detection Based on Fore-Background Contrast Learning**\n\n- The significance of background information is frequently overlooked in contemporary research concerning channel attention mechanisms. This study addresses the issue of suboptimal single-spectral nighttime pedestrian detection performance under low-light conditions by incorpora... - [arxiv.org](https://arxiv.org/abs/2408.03030)",
+                "item_count": 1
+              }
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "assistant_text": "**Summary of the Paper: Nighttime Pedestrian Detection Based on Fore-Background Contrast Learning**\n\n- The significance of background information is frequently overlooked in contemporary research concerning channel attention mechanisms. This study addresses the issue of suboptimal single-spectral nighttime pedestrian detection performance under low-light conditions by incorporating background information into the channel attention mechanism. By adopting a contrast learning approach, the authors propose the Fore-Background Contrast Attention (FBCA), which enhances the distinction between channels focusing on low-light pedestrian features and those focusing on background information. Experimental outcomes demonstrate that FBCA significantly outperforms existing methods in nighttime pedestrian detection, achieving state-of-the-art results on various datasets. The findings indicate that integrating background information into the channel attention mechanism effectively mitigates performance degradation caused by illumination factors in nighttime scenarios.\n\nYou can read the full paper [here](https://arxiv.org/abs/2408.03030).",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [
+        {
+          "tool": "paper_text",
+          "args": {
+            "arxiv_url": "https://arxiv.org/pdf/2408.03030"
+          },
+          "result": {
+            "tool": "get_arxiv_paper_text",
+            "arxiv_id": "2408.03030",
+            "url": "https://arxiv.org/abs/2408.03030",
+            "pdf_url": "https://arxiv.org/pdf/2408.03030.pdf",
+            "pdf_path": "D:\\PTH\\Work\\AI in Action\\Exercise\\B4\\Day04-C401-Prompt-Engineering-Tool-Calling-Labs-student\\starter_v0\\arxiv_papers\\2408.03030.pdf",
+            "txt_path": "D:\\PTH\\Work\\AI in Action\\Exercise\\B4\\Day04-C401-Prompt-Engineering-Tool-Calling-Labs-student\\starter_v0\\arxiv_papers\\2408.03030.txt",
+            "page_count": 13,
+            "pages_read": 5,
+            "chars_returned": 8000,
+            "items": [
+              {
+                "title": "arXiv paper 2408.03030",
+                "url": "https://arxiv.org/abs/2408.03030",
+                "source": "arxiv.org",
+                "summary": " \n \nAbstract \n \n The significance of background information is frequently \noverlooked in contemporary research concerning channel \nattention mechanisms. This study addresses the issue of \nsuboptimal single-spectral nighttime pedestrian detection \nperformance under low -light conditions by incorporating \nbackground information into the channel attention mecha-\nnism. Despite numerous studies focusing on the develop-\nment of efficient channel attention mechanis ms, the rele-\nvance of background information has been largely disre-\ngarded. By adopting a contrast learning approach, we reex-\namine channel attention with regard to pedestrian objects  \nand background information for nighttime pedestrian de-\ntection, resulting in  the proposed F ore-Background Con-\ntrast Attention (FBCA). FBCA possesses two primary at-\ntributes: (1) channel descriptors form remote dependencies \nwith global spatial feature information; (2) the integration \nof background information enhances the distinction be-\ntween channels concentrating on low -light pedestrian fea-\ntures and those focusing on background information. Con-\nsequently, the acquired channel descriptors exhibit a \nhigher semantic level and spatial accuracy. Experimental \noutcomes demonstrate that FBCA significantly outperforms \nexisting methods in single-spectral nighttime pedestrian de-\ntection, achieving state-of-the-art results on the NightOwls \nand TJU -DHD-pedestrian datasets. Furthermore, this \nmethodology also yields performance improvements for the \nmultispectral LLVIP dataset. These findings indicate that \nintegrating background information into the channel atten-\ntion mechanism effectively mitigates detector performance \ndegradation caused by illumination factors in nighttime \nscenarios. \n \nKeywords: Nighttime Pedestrian Detection; Channel At-\ntention Mechanism; Fore-Background Contrast Attention \n1. Introduction \nAccording to research conducted by psychologists and \nneuroscientists [1, 2], background information plays a cru-\ncial role in object  recognition processes. Pedestrian detec-\ntion is a longstanding challenge in computer vision, with \nnighttime pedestrian detection presenting even greater dif-\nficulties. Unlike daytime pedestrian detection, nighttime \npedestrian detection poses challenges due to insufficient \nnatural lighting and the presence of artificial lighting, lead-\ning to scenes characterized by uneven illumination, dim-\nness, extreme darkness, and other factors. These conditions \noften result in issues such as indistinct edges and details of \npedestrians, as well as low contrast between pedestrians and \nthe background. Consequently, accurately extracting and \ndistinguishing pedestrian features and contours becomes \nchallenging, ultimately compromising the detector's perfor-\nmance. Nonetheless, applications of nighttim e pedestrian \ndetection include video surveillance, assisted driving, and \nintelligent robotics. Although multispectral pedestrian de-\ntection techniques have achieved satisfactory results in \nthese scenarios, their implementation requires integrating \nexpensive sensors into specific devices. Accordingly, the \nstudy of single -spectral nighttime pedestrian detection us-\ning only RGB images is vital for research and practice in \nthis field. \nIn the deep learning era, rapid advancements in object \ndetection have led to numerous notable methods. These \nmethods can be classified as multispectral or single-spectral \nbased on their use of infrared images. Thermal imaging \ncameras can overcome some limitations of color cameras, \nwhich struggle to obtain useful information at nighttime, as \nthey are unaffected by lighting conditions. As a result, mul-\ntispectral methods employ color and thermal images as in-\nputs. Recently proposed nighttime pedestrian detection \nmethods, such as [3, 4, 5], utilize multimodal data. However, \nthe affordability and ease of data acquisition through visible \nlight cameras have led to the proposal of single -spectral \nnighttime pedestrian datasets, such as Night Owls [6] and \nTJU-DHD-pedestrian [7], which have facilitated progress \nin this area. TFAN [8] employs temporal information from \nthe dataset to tackle the occlusion issue in nighttime pedes-\ntrian detection. However, this approach is restricted to da-\ntasets containing temporal information, necessitating the \nprocessing of numerous consecutive frames and adversely \naffecting real -time performance. EGCL [9] addresses the \nappearance diversity challenge in nighttime pedestrian de-\ntection by constructing example dictionaries for compara-\ntive learning on training samples using feature \n \nNighttime Pedestrian Detection Based on Fore-Background Contrast Learning \n \nHe Yaoa, Yongjun Zhanga,*, Huachun Jiana, Li Zhanga, Ruzhong Chengb \n \naState Key Laboratory of Public Big Data, Institute for Artificial Intelligence, College of Computer Sci-\nence and Technology, Guizhou University, Guizhou, China \nbNorth China Institute of Science and Technology, Beijing, China \ngs.hyao21@gzu.edu.cn, zyj6667@126.com \n\n \n \ntransformations with datas ets. However, the size of these \ndictionaries significantly influences model performance \nand real-time capabilities. Notably, none of the aforemen-\ntioned methods consider the issue of suboptimal nighttime \npedestrian detector performance resulting from factors such \nas pedestrian detail loss and low contrast caused by low -\nlight conditions in nighttime settings. Our study tackles \nthese problems by incorporating an attention mechanism.\n Drawing inspiration from deep learning interpretability \ntechniques [10, 11, 12] and contrast learning concepts [ 9, \n13], we introduce a novel attention mechanism called Fore-\nBackground Contrast A ttention (FBCA). By utilizing the \nglobal spatial information of nighttime pedestrian features, \nFBCA maps the features into a pedestrian feature vector \nand a background information vector. It then enriches the \nsemantic information of low -light pedestrians through \nadaptive disparity contrast learning by calculating the vec-\ntor differences between the two vectors, thereby expanding \nthe disparity between the attention to low -light pedestrian \nfeature channels and background information channels in \nnighttime images. We develop a new feature fusion module, \nthe Fore-Background Cross Stage Partial Module (FBCsp \nmodule), based on FBCA, which facilitates multi-scale fea-\nture enhancement of low-illumination pedestrian features at \nnight while minimizing the influence of ba ckground infor-\nmation during fusion.  We design a new one -stage single-\nspectral network, the F ore-Background Contrast Network \n(FBCNet), whose low -illumination pedestrian features not \nonly exhibit a high degree of attention but also significantly \ndiffer from background information attention. This distinc-\ntion arises from two aspects: (1) FBCA considers back-\nground information, compressing it into a vector with the \nsame dimensionality as low -illumination pedestrian fea-\ntures. Our method adjusts both dimensions of low -illumi-\nnation pedestrian features and background information, ex-\npanding the difference in attention degree between them \nand yielding more spatially accurate learned representa-\ntions. (2) Unlike conventional channel attention mecha-\nnisms, our proposed FBCA  obtains nighttime pedestrian \nvectors and background vectors through activation map, al-\nlowing for more accurate semantic information while estab-\nlishing remote dependencies with global spatial feature in-\nformation. Addressing the challenging issue of accurat ely \nextracting and distinguishing features and contours of pe-\ndestrians at night, our proposed FBCNet considers the \nlearned fuzzy features as a fusion of two distinct types of \ninformation: pedestrian features, influenced by illumination \nand difficult to dis cern, and background information unre-\nlated to pedestrians. Subsequently, a pair of vectors is em-\nployed to represent the attention of fuzzy features towards \npedestria"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "format",
+          "args": {
+            "items": [
+              {
+                "title": "Nighttime Pedestrian Detection Based on Fore-Background Contrast Learning",
+                "url": "https://arxiv.org/abs/2408.03030",
+                "source": "arxiv.org",
+                "summary": "The significance of background information is frequently overlooked in contemporary research concerning channel attention mechanisms. This study addresses the issue of suboptimal single-spectral nighttime pedestrian detection performance under low-light conditions by incorporating background information into the channel attention mechanism. By adopting a contrast learning approach, the authors propose the Fore-Background Contrast Attention (FBCA), which enhances the distinction between channels focusing on low-light pedestrian features and those focusing on background information. Experimental outcomes demonstrate that FBCA significantly outperforms existing methods in nighttime pedestrian detection, achieving state-of-the-art results on various datasets. The findings indicate that integrating background information into the channel attention mechanism effectively mitigates performance degradation caused by illumination factors in nighttime scenarios."
+              }
+            ],
+            "template": "brief",
+            "headline": "Summary of the Paper: Nighttime Pedestrian Detection Based on Fore-Background Contrast Learning"
+          },
+          "result": {
+            "tool": "render_digest",
+            "template": "brief",
+            "markdown": "**Summary of the Paper: Nighttime Pedestrian Detection Based on Fore-Background Contrast Learning**\n\n- The significance of background information is frequently overlooked in contemporary research concerning channel attention mechanisms. This study addresses the issue of suboptimal single-spectral nighttime pedestrian detection performance under low-light conditions by incorpora... - [arxiv.org](https://arxiv.org/abs/2408.03030)",
+            "item_count": 1
+          }
+        }
+      ],
+      "ended_at": "2026-06-02T15:01:15"
+    }
+  ]
+}
