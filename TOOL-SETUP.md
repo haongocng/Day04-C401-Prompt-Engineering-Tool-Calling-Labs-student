@@ -49,7 +49,9 @@ TAVILY_API_KEY=tvly-...
 Quick test:
 
 ```bash
-python -c "from tools import TOOL_FUNCTIONS as T; print(T['lookup']('AI', max_results=1)['items'][0]['title'])"
+# python -c "
+# from tools import TOOL_FUNCTIONS as T; print(T['lookup']('AI', max_results=1)['items'][0]['title'])"
+python -c "from pathlib import Path; from env_loader import load_lab_env; load_lab_env(Path('.')); from tools import TOOL_FUNCTIONS as T; print(T['lookup']('AI', max_results=1)['items'][0]['title'])"
 ```
 
 ## 3. Firecrawl — `fetch`
@@ -71,7 +73,8 @@ FIRECRAWL_API_KEY=fc-...
 Quick test:
 
 ```bash
-python -c "from tools import TOOL_FUNCTIONS as T; print(T['fetch']('https://openai.com/research/')['items'][0]['title'])"
+# python -c "from tools import TOOL_FUNCTIONS as T; print(T['fetch']('https://openai.com/research/')['items'][0]['title'])"
+python -c "from pathlib import Path; from env_loader import load_lab_env; load_lab_env(Path('.')); from tools import TOOL_FUNCTIONS as T; print(T['timeline']('sama', limit=1)['items'][0]['title'])"   
 ```
 
 ## 4. RapidAPI Twitter API45 — `timeline`, `social_search`
@@ -95,7 +98,8 @@ RAPIDAPI_TWITTER_HOST=twitter-api45.p.rapidapi.com
 Quick tests:
 
 ```bash
-python -c "from tools import TOOL_FUNCTIONS as T; print(T['timeline']('sama', limit=1)['items'][0]['title'])"
+# python -c "from tools import TOOL_FUNCTIONS as T; print(T['timeline']('sama', limit=1)['items'][0]['title'])"
+python -c "from pathlib import Path; from env_loader import load_lab_env; load_lab_env(Path('.')); from tools import TOOL_FUNCTIONS as T; print(T['social_search']('OpenAI', limit=1)['items'][0]['title'])"
 python -c "from tools import TOOL_FUNCTIONS as T; print(T['social_search']('OpenAI', limit=1)['items'][0]['title'])"
 ```
 
